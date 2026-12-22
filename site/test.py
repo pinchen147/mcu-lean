@@ -22,7 +22,7 @@ ok('facts per film add up', sum(int(x) for x in re.findall(r'</th><td data-v="(\
 src = open(R + '/Rat.lean').read(); body = src[src.index('def needs'):src.index('inductive Happens')]
 needs = {m[1]: re.findall(r'\w+', m[2]) for m in re.finditer(r'\| (\w+) => \[(.*?)\]', body)}
 data = json.loads(re.search(r'id="data">(.*?)</script>', page)[1]); js = open(P + '/app.js').read(); fn = re.search(r'window\.fallen = (.*?);\n', js)[1]
-got = json.loads(subprocess.run(['node', '-e', f'const needs={json.dumps(data["needs"])},order=Object.keys(needs),f={fn};console.log(JSON.stringify(Object.fromEntries(order.map(k=>[k,[...f(k)].sort()]))))'], capture_output=True, text=True, check=True).stdout)
+got = json.loads(subprocess.run(['node', '-e', f'const needs={json.dumps(data["needs"])},data={{needs}},order=Object.keys(needs),f={fn};console.log(JSON.stringify(Object.fromEntries(order.map(k=>[k,[...f(k)].sort()]))))'], capture_output=True, text=True, check=True).stdout)
 def happens(cut):
     done = set()
     while new := {e for e, ns in needs.items() if e != cut and e not in done and set(ns) <= done}: done |= new
@@ -30,9 +30,30 @@ def happens(cut):
 ok('events', len(needs), 13)
 for k in needs: ok('without ' + k, got[k], sorted(set(needs) - happens(k))); ok('Doomsday without ' + k, 'multiverseCollapses' in got[k], True)
 
-# Every birth year shown as refused was refused by a real Lean run
-ref = json.load(open(S + '/lean/refusals.json')); ok('years refused', [y for y, r in ref.items() if r['accepted']], [])
-for y, r in ref.items(): ok('year ' + y, [r['ironMan3'], r['endgame']], [int(y) in (1968, 1969), int(y) >= 1970])
+# The popup's claim is the theorem in TonyBirthday.lean
+ok('theorem behind the popup', 'theorem no_birthday' in open(R + '/TonyBirthday.lean').read(), True)
+
+# The comic page: the bolt stays in the gutters, meets the numbers in order, and the words are the proof's events
+comic = open(P + '/comic.js').read()
+geo = json.loads(subprocess.run(['node', '-e', comic[comic.index('const PAGE = '):comic.index('function ratScene')] + 'console.log(JSON.stringify(PAGE))'], capture_output=True, text=True, check=True).stdout)
+def inside(x, y, q): return all((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0 for a, b in zip(q, q[1:] + q[:1]))
+for name, g in geo.items():
+    ok(name + ' panels, numbers and bolts', (len(g['q']), len(g['at']), len(g['way'])), (13, 13, 12)); hit = []
+    for i, via in enumerate(g['way'][1:], 1):
+        pts = [g['at'][i], *via, g['at'][i + 1]]
+        for a, b in zip(pts, pts[1:]):
+            for k in range(101):
+                x, y = (a[0] + (b[0] - a[0]) * k / 100, a[1] + (b[1] - a[1]) * k / 100); hit += [i for q in g['q'] if inside(x, y, q)]
+    ok(name + ' bolt crosses no panel', hit, [])
+ok('events on the comic page', re.findall(r"'(\w+)'", re.search(r'const TALE = \[(.*?)\]', comic)[1]), list(needs))
+ok('five tiles, five findings', (len(re.findall('<button role="tab"', page)), page.count('<article class="slide"')), (5, 5))
+ok('the 13 events are counted from the proof', page.count('of the 13 events above happen'), 2)
+
+# The signature, first in the footer of every page and underlined at rest
+css = open(P + '/comic.css').read()
+for f in ['index.html', '404.html']:
+    t = open(f'{P}/{f}').read(); ok(f + ' signature', '<footer><p>Made by <a class="by" href="https://pinchen.me">Pin Chen</a></p>' in t, True); ok(f + ' unofficial', 'unofficial fan project' in t, True)
+ok('signature underlined at rest', '.by{color:var(--ink);text-decoration:underline' in css, True)
 
 # Links: anchors exist, files exist here and in the repository
 for f in ['index.html', '404.html']:
@@ -44,5 +65,5 @@ for f in ['index.html', '404.html']:
         elif h.startswith('/'): ok('file ' + h, os.path.exists(P + (h if h != '/' else '/index.html')), True)
         elif m := re.match(r'https://github\.com/pinchen147/mcu-lean/(?:blob|tree)/main/(.+)', h): ok('repository ' + m[1], os.path.exists(f'{R}/{m[1]}'), True)
 ok('no template left', '{{' in page, False)
-words = len(re.sub(r'<[^>]+>', ' ', page[page.index('<h2 id="lean-h"'):page.index('</dialog>')]).split()); ok('popup is short', words <= 110, True)
+words = len(re.sub(r'<[^>]+>', ' ', page[page.index('<h2 id="lean-h"'):page.index('</dialog>')]).split()); ok('popup is short', words <= 90, True)
 print('\n'.join(bad) if bad else f'All {n} checks pass. Popup: {words} words.'); raise SystemExit(bool(bad))

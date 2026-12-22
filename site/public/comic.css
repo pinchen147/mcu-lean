@@ -1,0 +1,33 @@
+/* The stage. Comic lettering and colour live in here only. */
+.js .slide{display:block;padding:14px 0 14px}.say{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:12px}.say h2{font-size:30px}.say p{margin:6px 0 0}.say p a{margin-left:12px}.say .act{flex:none;margin:0;min-width:150px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stage{position:relative}.stage .art,.page{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.let{font-family:var(--letter);stroke:#0c0b0d;stroke-width:.35px}.sound{font-family:var(--sound);paint-order:stroke fill;stroke-linejoin:round;letter-spacing:-.02em}
+.stage [role=button],.stage [role=slider]{cursor:pointer;-webkit-tap-highlight-color:transparent}.stage :focus{outline:none}
+.snd>g,.cap,.pop{transform-box:fill-box}
+@keyframes bang{0%{transform:scale(.1) rotate(20deg);opacity:0}55%{transform:scale(1.32) rotate(-4deg);opacity:1}75%{transform:scale(.92)}100%{transform:none}}
+@keyframes capin{0%{transform:translateY(16px);opacity:0}100%{transform:none}}
+.now *{transition:none!important;animation:none!important}.slide:not(.on) .idle,.off .idle,.frozen .idle{animation-play-state:paused}
+.stage .art{overflow:hidden}.stage [aria-pressed=true]{background:none;color:#0c0b0d}
+/* rat */
+.ink{transition:opacity .22s var(--w) steps(3)}.dark .ink{opacity:0}.dark .txt text{animation:gone .01s var(--w) forwards}.dark .num{animation:gone1 .01s var(--w) forwards}@keyframes gone{to{fill:#ff5a4f;text-decoration:line-through}}@keyframes gone1{to{fill:#ff8078}}.no circle{transition:fill .15s var(--w)}.dark .no circle{fill:#151033}.bolts,.nm{pointer-events:none}.now .dark .num{fill:#ff8078}.now .dark .txt text{fill:#ff5a4f}.txt circle{transition:fill .15s var(--w)}.dark .txt circle{fill:#151033}
+.edge{pointer-events:none}@media(hover:hover){.ev:hover .edge{stroke:#e6e3ff}}.ev:focus-visible .edge{stroke:#fff}.one:focus-visible .sw path:first-child{stroke:#fff}
+.lk{animation:zap .28s var(--w) backwards}@keyframes zap{0%,40%{opacity:0}20%,60%,100%{opacity:1}}.lk.dead{animation:die .3s var(--w) forwards}@keyframes die{0%,50%{opacity:1}25%,75%,100%{opacity:0}}.bolts{pointer-events:none}.now .lk.dead{display:none}
+.wasrat{opacity:0;transition:opacity .2s .5s}.noRat .wasrat{opacity:1}.noRat .sw{opacity:0;transition:opacity .1s .5s}.noRat .clk{opacity:0;transition:opacity .1s .15s}.clk{pointer-events:none}
+.ratty{transform-box:view-box}.noRat .ratty{visibility:hidden;animation:flee .85s}@keyframes flee{0%{visibility:visible;transform:none}22%{visibility:visible;transform:translate(14px,8px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}99%{visibility:visible;transform:translate(-460px,-40px) rotate(-10deg)}100%{visibility:hidden}}
+/* the other four: a moment when they come into view, and again on a click */
+.stage:not(#rat .stage) .art{cursor:pointer}.pop{animation:capin .3s .15s backwards}.sq{transform-box:fill-box;transform-origin:50% 100%;animation:sq .45s cubic-bezier(.3,1.5,.5,1)}@keyframes sq{0%{transform:scale(1.08,.86)}50%{transform:scale(.96,1.07)}}
+.dial{cursor:grab!important;touch-action:none}.rim{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}.dial:focus-visible>circle:first-child{stroke:#118ccc;stroke-width:10}.yy{pointer-events:none}
+.on .play .drop{animation:lower .9s cubic-bezier(.4,1.25,.6,1)}@keyframes lower{0%{transform:translateY(-420px)}}.on .play .bubs{animation:bubs 1.2s .5s backwards}@keyframes bubs{0%{transform:translateY(90px);opacity:0}}
+.buzz,.say2,.sh{transform-box:view-box}.on .play .buzz{animation:buzz .5s}@keyframes buzz{0%,100%{transform:none}20%,60%{transform:translate(-5px,-7px)}40%,80%{transform:translate(5px,3px)}}.say2{transform-box:fill-box;transform-origin:50% 100%}.on .play .say2{animation:bang .45s .3s cubic-bezier(.3,1.4,.5,1) backwards}.on .play .s1{animation-delay:.75s}
+.on .play .sh{animation:cast .5s cubic-bezier(.3,1.2,.5,1) backwards}.on .play .h1{animation-delay:.14s}.on .play .h2{animation-delay:.28s}.on .play .h3{animation-delay:.42s}@keyframes cast{0%{transform:scale(.05)}}
+/* the panel under every scene */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:20px}.two>div{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center;border-top:3px solid currentColor;padding-top:14px}.two svg{grid-row:span 2;width:84px;height:66px}.two span{align-self:end}.two strong{align-self:start;font-size:38px;line-height:1.1;font-weight:700}.two .odd strong{color:#d2201a}.two small{font:inherit;font-size:16px;color:inherit}.why{margin:16px 0 0}.why b{font-size:19px}.why span{display:block;margin-top:4px;font-size:15px;opacity:.72}
+/* the tiles: the same component as on the Singapore site */
+.six{margin:26px 0 0}.js .six{display:block}.six{display:none}.six-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.six h2{font-size:21px}
+.js .jump{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;padding:6px;margin:4px -6px 0;overflow:visible}
+.jump button{position:relative;display:flex;flex-direction:column;padding:14px;text-align:left;white-space:normal;background:#fff;border:1px solid var(--rule);border-radius:var(--r2);color:var(--ink);line-height:1.25;font-size:16px}
+.jump button:hover{border-color:var(--ink)}.jump [aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.jump button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pic svg{display:block;width:76px;height:56px}.words{padding-top:10px}.words>*{display:block}
+.stage>p{margin:0;padding:20px 0;border-top:1px solid var(--rule);font-size:20px}
+footer p+p{margin-top:8px;border:0;padding:0}.by{color:var(--ink);text-decoration:underline;text-decoration-color:currentColor}
+@media(max-width:760px){.js .jump{grid-auto-columns:43vw;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scroll-snap-type:x proximity}.jump button{scroll-snap-align:start}.two{gap:0 16px}.two>div{grid-template-columns:1fr;align-content:start}.two svg{grid-row:auto;width:64px;height:50px;margin-bottom:6px}.two strong{font-size:28px}.two small{display:block;font-size:14px}.js .slide{padding:14px 0 10px}.say{gap:12px;margin-bottom:12px;align-items:flex-end}.say h2{font-size:23px}.say p{margin-top:4px}.say p a{margin:0;white-space:nowrap}.say .act{min-width:0;padding:6px 12px}.stage{margin:0 -20px}.pencil{font-size:14px;padding:4%}.tip,.hole{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.idle{animation:none!important}}

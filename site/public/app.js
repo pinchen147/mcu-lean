@@ -5,87 +5,30 @@ const json = id => JSON.parse($('#' + id).textContent), still = matchMedia('(pre
 document.documentElement.classList.add('js');
 
 // ---- One finding at a time
-const names = $$('.names button'), slides = $$('.slide'), dots = $('.dots'), pause = $('.pause'); let now = 0, timer;
-slides.forEach(() => dots.append(el('i')));
+const names = $$('.names button'), slides = $$('.slide'), pause = $('.pause'); let now = 0, timer;
 function show(n) {
   now = (n + slides.length) % slides.length;
-  slides.forEach((s, i) => { s.classList.toggle('on', i === now); dots.children[i].classList.toggle('on', i === now); });
+  slides.forEach((s, i) => { s.classList.toggle('on', i === now); });
   names.forEach((b, i) => { b.setAttribute('aria-selected', i === now); b.tabIndex = i === now ? 0 : -1; });
   const b = names[now], row = b.parentNode; row.scrollTo({ left: b.offsetLeft - row.offsetLeft - 20 });
 }
 function run(on) { clearInterval(timer); timer = on ? setInterval(() => document.hidden || $('dialog').open || show(now + 1), 8000) : 0; pause.textContent = on ? 'Pause' : 'Play'; }
 names.forEach((b, i) => { b.id = 'name-' + i; slides[i].setAttribute('role', 'tabpanel'); slides[i].setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', slides[i].id); b.onclick = () => { run(false); show(i); }; });
 $('.names').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { run(false); show(now + d); names[now].focus(); e.preventDefault(); } };
-for (const ev of ['pointerdown', 'focusin', 'input']) $('.slides').addEventListener(ev, () => run(false));
-pause.onclick = () => run(!timer); show(0); run(!still);
+for (const ev of ['pointerdown', 'focusin', 'input']) $('.slides').addEventListener(ev, () => { run(false); $('.show').classList.remove('frozen'); });
+pause.onclick = () => { run(!timer); $('.show').classList.toggle('frozen', !timer); }; show(0); run(!still);
 
-// ---- Tony: each film allows some birth years, and no year is in both
-{
-  const root = $('#tony'), input = $('input', root), [end, im3] = $$('.half', root);
-  const draw = () => {
-    const y = +input.value, okEnd = y >= 1970, okIm = y === 1968 || y === 1969, candles = 1983 - y;
-    $('output', root).textContent = y; end.classList.toggle('no', !okEnd); im3.classList.toggle('no', !okIm);
-    $('svg', end).innerHTML = `<g class="ln"><path d="M40 70h120l-14 34H54zM52 118q48 14 96 0M60 104l-8 14M140 104l8 14M40 70q0-44 48-44v44"/>${okEnd ? '' : `<circle cx="112" cy="50" r="13"/><path d="M107 48v1M117 48v1M108 55q4 4 8 0M124 70q2-14 16-14 14 0 16 14"/>`}</g>`;
-    $('svg', im3).innerHTML = `<g class="ln"><path d="M24 118h152M36 118V72h128v46M36 90q16 12 32 0t32 0 32 0 32 0"/>${Array.from({ length: candles }, (_, i) => { const x = 100 + (i - (candles - 1) / 2) * 8; return `<path d="M${x} 72V52M${x} 45v-3"/>`; }).join('')}</g>`;
-    $('.res', end).textContent = okEnd ? 'Fits' : 'Already born'; $('.res', im3).textContent = okIm ? 'Fits' : `He is ${candles - 1} or ${candles}`;
-    for (const h of [end, im3]) $('.res', h).classList.toggle('bad', h.classList.contains('no'));
-  };
-  input.oninput = draw; draw();
+// ---- The five pictures. What falls without an event is worked out from `needs` in Rat.lean
+const data = json('data'), order = Object.keys(data.needs);
+window.fallen = start => { const out = new Set([start]); for (const k of order) if (data.needs[k].some(n => out.has(n))) out.add(k); return out; };
+for (const s of slides) {
+  const button = $('.say .act', s), said = $('.vh', s);
+  const scene = Comic[s.id]($('.stage', s), data, (text, label) => { said.textContent = text; if (label) button.textContent = label; });
+  button.hidden = !scene.next; button.onclick = scene.next; if (scene.next) s.classList.add('drawn');
 }
-
-// ---- Tesseract: a 70-year bar that never fits a 67-year gap
-{
-  const root = $('#cube'), input = $('input', root), at = y => (y - 1934) / 90 * 100;
-  $('.mk.a', root).style.left = at(1945) + '%'; $('.mk.b', root).style.right = 100 - at(2012) + '%';
-  $('.ax', root).innerHTML = [1940, 1960, 1980, 2000, 2020].map(y => `<span style="left:${at(y)}%">${y}</span>`).join('');
-  const draw = () => {
-    const y = +input.value, early = Math.max(0, 1945 - y), late = Math.max(0, y + 70 - 2012), bar = $('.bar', root);
-    bar.style.left = at(y) + '%'; bar.style.width = at(y + 70) - at(y) + '%'; $('.l', bar).style.width = early / 70 * 100 + '%'; $('.r', bar).style.width = late / 70 * 100 + '%';
-    const r = $('.res', root); r.classList.add('bad');
-    r.textContent = [early && `starts ${early} year${early > 1 ? 's' : ''} before he found it`, late && `ends ${late} year${late > 1 ? 's' : ''} too late`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase());
-  };
-  input.oninput = draw; draw();
-}
-
-// ---- The call
-$('#call .act').onclick = e => { const on = $('#call .calls').classList.toggle('replayed'); e.target.textContent = on ? 'Hide the replay' : 'Replay it in Ragnarok'; };
-
-// ---- The rat: what falls is worked out from `needs` in Rat.lean
-{
-  const { needs, events } = json('data'), svg = $('.chain'), order = Object.keys(needs), root = $('#rat');
-  const place = { ratFreesScott: [190, 0, 'Rat frees Scott'], scottSuggestsTimeTravel: [190, 1, 'Scott has an idea'], timeHeist: [190, 2, 'The Time Heist'], steveReturnsStones: [92, 3, 'Steve returns Stones'], steveStaysWithPeggy: [92, 4, 'Steve stays with Peggy'],
-    loki2012Escapes: [288, 3, '2012 Loki escapes'], lokiMeetsTVA: [288, 4, 'Loki meets the TVA'], lokiBecomesGod: [288, 5, 'Loki becomes a god'], lokiSendsSteveTo828: [92, 5, 'Loki moves Steve'], doomsReactorExplodes: [92, 6, 'Doom’s reactor blows'],
-    doomWantsRevenge: [92, 7, 'Doom wants revenge'], doomTakesLokisHeart: [190, 8, 'Doom takes Loki’s heart'], multiverseCollapses: [190, 9, 'The multiverse collapses'] };
-  const Y = r => r * 46 + 2, NS = 'http://www.w3.org/2000/svg', make = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
-  const links = [], nodes = {}; let cut = null;
-  for (const k of order) for (const n of needs[k]) { const [x1, r1] = place[n], [x2, r2] = place[k], y = Y(r2) - 7, l = make('path', { d: `M${x1} ${Y(r1) + 32}V${y}H${x2}V${Y(r2)}` }); links.push([k, l]); svg.append(l); }
-  for (const k of order) {
-    const [x, r, t] = place[k], w = x === 190 ? 200 : 180, g = make('g', { role: 'button', tabindex: 0, 'aria-label': 'Remove: ' + events[k] }), txt = make('text', { x, y: Y(r) + 22 }); txt.textContent = t;
-    g.append(make('rect', { x: x - w / 2, y: Y(r), width: w, height: 32 }), txt); nodes[k] = g; svg.append(g);
-    g.onclick = () => remove(cut === k ? null : k); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
-  }
-  window.fallen = start => { const out = new Set([start]); for (const k of order) if (needs[k].some(n => out.has(n))) out.add(k); return out; };
-  function remove(k) {
-    cut = k; const out = k ? window.fallen(k) : new Set();
-    for (const n of order) { nodes[n].classList.toggle('cut', n === k); nodes[n].classList.toggle('down', out.has(n) && n !== k); nodes[n].setAttribute('aria-pressed', n === k); }
-    for (const [n, l] of links) l.classList.toggle('down', out.has(n));
-    const r = $('.res', root), left = order.length - out.size; r.classList.toggle('bad', !!k);
-    r.textContent = !k ? 'All 13 events happen.' : left ? `${left} still happen${left === 1 ? 's' : ''}. Doomsday does not.` : 'Nothing happens. No Doomsday.';
-    $('.act', root).textContent = k ? 'Put it back' : 'Remove the rat';
-  }
-  $('.act', root).onclick = () => remove(cut ? null : order[0]);
-  $('.copy', root).onclick = async e => { try { await navigator.clipboard.writeText($('pre', root).textContent); e.target.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('pre', root)); e.target.textContent = 'Selected'; } };
-}
-
-// ---- The old Steve: four answers
-{
-  const root = $('#steve'), buttons = $$('.answers button', root), man = '<circle cx="0" cy="-30" r="8"/><path d="M0 -22V-6H14V8M0 -14l10 6"/>', bench = '<path d="M376 78h74M384 78v18M442 78v18M376 60h74"/>';
-  const A = [['He gets off Battleworld. Endgame showed how his story ends, seven years early.', 'M20 70H180V170H280V70H370', 'Battleworld', 1], ['Nobody erased him, despite Loki’s warning. So staying could work, and Doom’s family may have died for nothing.', 'M20 170H300V70H370', 'A past where he stayed', 1],
-    ['He lived a long life elsewhere. If that hurt nobody, Loki could have picked that universe instead of Doom’s.', 'M20 120H140V170H300V70H370', 'A different universe', 1], ['Sam got the shield from an impostor.', 'M330 40l0 0', 'No Steve reaches the bench', 0]];
-  const pick = i => { buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); const [t, d, l, steve] = A[i]; $('.res', root).textContent = t;
-    $('.route', root).innerHTML = `<svg viewBox="0 0 470 210" aria-hidden="true"><g class="ln"><path stroke="#E1E4EA" d="M20 70H370M20 170H370"/><path stroke-width="3" d="${d}"/>${bench}<g transform="translate(412 70)" ${steve ? '' : 'stroke-dasharray="3 4"'}>${man}</g></g><text x="20" y="56">Our universe</text><text x="20" y="196">${l}</text></svg>`; };
-  buttons.forEach((b, i) => b.onclick = () => pick(i)); pick(0);
-}
+$$('.jump svg').forEach((n, i) => n.innerHTML = Comic.tiles[i]);
+new IntersectionObserver(e => $('.show').classList.toggle('off', !e[0].isIntersecting)).observe($('.show'));
+$('.copy').onclick = async e => { try { await navigator.clipboard.writeText($('#rat pre').textContent); e.target.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#rat pre')); e.target.textContent = 'Selected'; } };
 
 // ---- Rows with filters, search and pages: the same for clashes and films
 function list(section, size) {
@@ -146,11 +89,11 @@ $$('.list').forEach(s => seen.observe(s));
 
 // ---- What is Lean?
 {
-  const box = $('dialog'), opener = $('[data-popup]'), accepted = json('refusals'), years = $('.years', box), res = $('.res', box), prove = $('.act', box); let y0 = 0;
-  for (const y of Object.keys(accepted)) years.append(el('button', { type: 'button', textContent: y, onclick: e => { e.target.classList.add('tried'); const im = y === '1968' || y === '1969'; res.textContent = `${y} breaks ${im ? 'Endgame' : 'Iron Man 3'}. ${accepted[y] ? '' : 'Lean refuses it.'}`; } }));
-  prove.onclick = () => { $('.line', box).classList.add('done'); $$('button', years).forEach(b => b.classList.add('tried')); res.textContent = 'No year fits both films. Lean checked the proof.'; };
+  const box = $('dialog'), opener = $('[data-popup]'), claim = $('.claim', box), guess = $('.guess', box), why = $('.why', box); let y0 = 0;
+  const ask = () => { why.hidden = true; guess.hidden = false; claim.classList.remove('hit'); };
+  $$('button', guess).forEach((b, i) => b.onclick = () => { $('h3', why).textContent = (i ? 'You’re right. ' : '') + 'Lean says: not in these films.'; guess.hidden = true; why.hidden = false; claim.classList.add('hit'); why.focus({ preventScroll: true }); });
   opener.setAttribute('role', 'button'); opener.setAttribute('aria-haspopup', 'dialog');
-  opener.onclick = e => { e.preventDefault(); y0 = scrollY; box.showModal(); box.scrollTop = 0; document.documentElement.classList.add('locked'); };
+  opener.onclick = e => { e.preventDefault(); y0 = scrollY; ask(); box.showModal(); box.scrollTop = 0; document.documentElement.classList.add('locked'); };
   opener.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); opener.click(); } };
   const restore = () => { if (box.open) return; document.documentElement.classList.remove('locked'); opener.focus({ preventScroll: true }); scrollTo({ top: y0, behavior: 'instant' }); };
   const shut = () => { box.close(); restore(); };
