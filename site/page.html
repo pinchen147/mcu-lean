@@ -1,0 +1,61 @@
+{{HEAD}}<main id="main">
+<section class="intro"><h1>39 Marvel films, {{FACTS}} facts, checked by Lean, a proof checker.</h1><p>{{CLASHES}} clashes. Five have no good explanation. <span class="spoil">Spoilers ahead.</span></p></section>
+
+<section class="show" aria-label="Five findings">
+<div class="names" role="tablist" aria-label="Findings"><button role="tab" type="button">Tony’s birthday</button><button role="tab" type="button">The Tesseract</button><button role="tab" type="button">The last call</button><button role="tab" type="button">Who caused Doomsday</button><button role="tab" type="button">The old Steve</button></div>
+<div class="slides">
+<article class="slide" id="tony"><div class="say"><h2>Tony Stark was never born.</h2><p>Try any birth year.</p><a href="#{{C_TONY}}">See both quotes</a></div>
+<div class="fig"><p class="big">Born in <output>1969</output></p><input type="range" min="1966" max="1973" value="1969" aria-label="Tony Stark’s birth year"><div class="two"><div class="half" data-film="endgame"><svg viewBox="0 0 200 130" aria-hidden="true"></svg><h3>Endgame, 1970</h3><p>“Expecting a baby”</p><p class="res"></p></div><div class="half" data-film="im3"><svg viewBox="0 0 200 130" aria-hidden="true"></svg><h3>Iron Man 3, 1983</h3><p>“I’m 14 years old.”</p><p class="res"></p></div></div></div></article>
+
+<article class="slide" id="cube"><div class="say"><h2>SHIELD had the Tesseract before Stark found it.</h2><p>Slide the 70 years. They never fit.</p><a href="#{{C_CUBE}}">See both quotes</a></div>
+<div class="fig"><div class="tl"><div class="mk a"><b>1945</b><span>Howard Stark finds it, or later</span></div><div class="mk b"><b>2012</b><span>“over 70 years”</span></div><div class="bar"><i class="l"></i><i class="r"></i><span>70 years</span></div><div class="ax"></div></div><input type="range" min="1938" max="1950" value="1942" aria-label="Year SHIELD got the Tesseract"><p class="res"></p></div></article>
+
+<article class="slide" id="call"><div class="say"><h2>Natasha’s last call to Hulk has two versions.</h2><p>Same call, same request, different news. Replay it.</p><a href="#{{C_CALL}}">See both quotes</a></div>
+<div class="fig"><div class="two calls"><div class="tv"><h3>Age of Ultron</h3><p class="news">“We did it. The job is finished.</p><p>Now I need you to turn this bird around, okay?”</p></div><div class="tv second"><h3>The replay in Ragnarok</h3><p class="news">“We don’t know where Ultron’s headed.</p><p>So, I need you to turn this bird around, okay?”</p></div></div><button class="act" type="button">Replay it in Ragnarok</button></div></article>
+
+<article class="slide" id="rat"><div class="say"><h2>A rat caused Doomsday.</h2><p>Remove the rat, or any event, and see what still happens.</p><p class="res" aria-live="polite">All 13 events happen.</p><button class="act" type="button">Remove the rat</button><details class="lines"><summary>See the proof in lines</summary><pre>{{PROOF}}</pre><button class="copy" type="button">Copy</button> <a href="{{BLOB}}Rat.lean">Rat.lean</a></details></div>
+<div class="fig"><svg class="chain" viewBox="0 0 380 452" role="group" aria-label="13 events, each resting on the one above"></svg></div></article>
+
+<article class="slide" id="steve"><div class="say"><h2>Who was the old Steve on the bench?</h2><p>Lean leaves only four answers. Pick one to see what follows.</p><a href="{{BLOB}}DOOMSDAY.md">See the reasoning</a></div>
+<div class="fig"><div class="route"></div><div class="answers" role="group" aria-label="Four answers"><button type="button">The same Steve, later</button><button type="button">Another Steve who stayed</button><button type="button">Another Steve who fled</button><button type="button">Not Steve at all</button></div><p class="res plain" aria-live="polite"></p></div></article>
+</div>
+<div class="ctl"><span class="dots" aria-hidden="true"></span><button class="pause" type="button">Pause</button></div>
+</section>
+
+<dl class="totals"><div><dt>facts logged</dt><dd>{{FACTS}}</dd></div><div><dt>people and things tracked</dt><dd>{{THINGS}}</dd></div><div><dt>clashes</dt><dd>{{CLASHES}}</dd></div><div><dt>with no good explanation</dt><dd>{{OPEN}}</dd></div></dl>
+
+<nav class="tabs" aria-label="Sections"><a href="#clashes">Clashes</a><a href="#lookup">Look someone up</a><a href="#films">Films</a><a href="#method">Method</a></nav>
+
+<section id="clashes" class="list"><h2>Clashes</h2><p class="lead">Two facts clash when they disagree and no film shows the change between them. Most have an innocent reason, such as a lie or a move offscreen, so {{CLASHES}} clashes are not {{CLASHES}} plot holes.</p>
+<div class="picks"><div><h3>Steve’s 75 years in the ice</h3><p>“I went in the ice in ’45,” he says in Endgame. Ultron’s 75 years puts it in 1940.</p><a href="#{{C_ICE}}">See the comparison</a></div><div><h3>What Banner was making</h3><p>General Ross never told him it was super-soldier serum. In The Avengers, he was trying to make it.</p><a href="#{{C_SERUM}}">See the comparison</a></div><div><h3>Odin’s firstborn</h3><p>In Thor it is Thor. In Ragnarok it is Hela. This one is a lie, and the film is about it.</p><a href="#{{C_ODIN}}">See the comparison</a></div></div>
+<div class="tools"><div class="filters">{{CLASH_FILTERS}}</div><input type="search" placeholder="Search a name, film or quote" aria-label="Search the clashes"></div>
+<div class="rows">
+{{ROWS}}
+</div><p class="none" hidden>No clash matches. Try a shorter word.</p><div class="pager"></div></section>
+
+<section id="lookup" class="list"><h2>Look someone up</h2><p class="lead">Everything we logged about one person or thing, film by film. It covers what we read, not every scene.</p>
+<div class="tools"><div class="filters chips"></div><div class="combo"><input type="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" placeholder="Search {{NAMES}} names" aria-label="Look up a person or thing"><ul id="hits" role="listbox" aria-label="Matches" hidden></ul></div></div>
+<div id="who" aria-live="polite"><noscript><p>Looking someone up needs JavaScript. All the facts are in <a href="{{REPO}}/tree/main/facts">the facts folder</a>.</p></noscript></div></section>
+
+<section id="films" class="list"><h2>Films</h2><p class="lead">What was logged from each film. A film with few clashes is not a better film, and one clash can count for several films.</p>
+<div class="tools"><div class="filters">{{FILM_FILTERS}}</div><input type="search" placeholder="Search a film" aria-label="Search the films"></div>
+<div class="scroll"><table><thead><tr><th scope="col" aria-sort="ascending"><button type="button">Film</button></th><th scope="col"><button type="button">Facts</button></th><th scope="col"><button type="button">Clashes</button></th><th scope="col"><button type="button">Unexplained</button></th></tr></thead><tbody class="rows">
+{{FILM_ROWS}}
+</tbody></table></div><p class="none" hidden>No film matches.</p><div class="pager"></div><p class="note">The films hold {{FILMFACTS}} of the {{FACTS}} facts. The rest come from the series Loki: {{LOKI}}.</p></section>
+
+<section id="method" class="list"><h2>Method</h2><p class="lead">Lean checks the reasoning. The facts and the verdicts are ours.</p>
+<details class="q" open id="what-is-lean"><summary>What is Lean?</summary><p>Lean is a program that checks reasoning. A line in a film becomes an exact rule: “I’m 14” in 1983 becomes “born in 1968 or 1969”. Another film has him not yet born in 1970. You could try birth years one by one, but a proof covers every year at once, and Lean checks each step of it. Lean checks the reasoning, not whether we read the films correctly.</p></details>
+<details class="q"><summary>What does Lean prove here?</summary><p>One rule runs through everything: a thing changes only when a film shows it changing. Lean proves that the list of clashes is complete for the facts we logged. If there were no clash, a story fitting every fact would exist.</p></details>
+<details class="q"><summary>Why must {{MUST}} facts go?</summary><p>At least {{MUST}} of the {{FACTS}} facts must be thrown out before the rest fit together, and {{MUST}} is enough. That includes lies and offscreen moves, so it is not a count of mistakes by Marvel.</p></details>
+<details class="q"><summary>Where do the facts come from?</summary><p>From public transcripts and MCU Wiki plot summaries. A script matched every quote to its source, but nobody checked them against the screen. Transcripts have errors, and Doomsday has no full transcript.</p></details>
+<details class="q"><summary>What was left out?</summary><p>Every series except Loki, and anything our readers did not log. The rat proof covers events as shown: Doom’s family could have died some other way.</p></details>
+<details class="q"><summary>How do I check it myself?</summary><p>Install <a href="https://github.com/leanprover/elan">elan</a>, download <a href="{{REPO}}">the code</a> and run <code>./check.sh</code>. If a fact is wrong, fix its line in <code>facts/</code> and open a pull request.</p></details>
+<h3 id="proofs">The proofs</h3><div class="scroll"><table class="proofs"><thead><tr><th scope="col">File</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead><tbody>{{LEAN_ROWS}}</tbody></table></div></section>
+</main>
+<dialog id="lean" aria-labelledby="lean-h"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg></button>
+<h2 id="lean-h">What is Lean?</h2><p>A program that checks reasoning.</p>
+<h3>1. A line becomes a rule</h3><dl class="rule"><dt>“I’m 14,” in 1983</dt><dd>born 1968 or 1969</dd><dt>Not born yet, in 1970</dt><dd>born 1970 or later</dd></dl>
+<h3>2. Try a birth year for Tony Stark</h3><div class="years" role="group" aria-label="Birth year"></div><div class="line" aria-hidden="true"><i></i></div><p class="res plain" aria-live="polite">Pick any year.</p><button class="act" type="button">Prove it for every year</button>
+<h3>3. The limit</h3><p>Lean checks the reasoning, not whether we read the films correctly.</p><p class="src"><a href="{{BLOB}}TonyBirthday.lean">See the Lean code</a></p></dialog>
+<footer><p>A fan project, not affiliated with Marvel or Disney. Short quotes belong to their owners and are used for commentary. Plot summaries: <a href="https://marvelcinematicuniverse.fandom.com/">MCU Wiki</a>.</p></footer>
+<script type="application/json" id="data">{{DATA}}</script><script type="application/json" id="refusals">{{REFUSALS}}</script><script src="/app.js" defer></script></body></html>
