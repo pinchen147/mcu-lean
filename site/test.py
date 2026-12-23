@@ -69,7 +69,7 @@ def webp_size(f):
     if k == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
     if k == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, (v >> 14 & 0x3fff) + 1
     return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
-ART = dict(tony=[1, 0], cube=[1, 0], call=[1, 1, 0], rat=[1, 0], bench=[1, 0]) | {f'event-{i}': [1] for i in range(2, 14)}
+ART = dict(tony=[1, 0], cube=[1, 0], call=[1, 0], rat=[1, 0], bench=[1, 0]) | {f'event-{i}': [1] for i in range(2, 14)}
 for name, described in ART.items():
     tags = re.findall(rf'<img src="/{name}\.webp(?:\?v=\w+)?" width="(\d+)" height="(\d+)"(?: loading="lazy")? alt="([^"]*)"', page); size = webp_size(f'{P}/{name}.webp')
     ok(name + ' image sizes', {(int(w), int(h)) for w, h, _ in tags}, {size}); ok(name + ' images: scenes described, crops silent', sorted((int(bool(a)) for *_, a in tags), reverse=True), described)
@@ -77,7 +77,7 @@ ok('every image keeps its place', all(re.search(r'width="\d+" height="\d+".* alt
 ok('the rat\'s pictures load lazily', len(re.findall(r'<img src="/(?:rat|event-\d+)\.webp[^>]*loading="lazy"', page)), 13)
 panel = re.findall(r'class="ev" data-k="(\w+)"><picture>(?:<source[^>]*>)?<img src="/([\w-]+)\.webp', page); ok('each event has its own picture', panel, [(k, f'event-{i}' if i > 1 else 'rat') for i, k in enumerate(needs, 1)])
 ok('no sound words, thumbnails, dial or yellow boxes', re.findall(r'class="(?:boom|year|flash|dial|mini|board|two|why|tell|given)\b[^"]*"', page[:page.index('<dialog')]), [])
-ok('her words are in the balloons', len(re.findall(r'<q>', page)), 2)
+ok('her words are in the balloons', len(re.findall(r'<q[ >]', page)), 2)
 ok('old drawings are gone', [w for w in ['bump', 'cake(', 'cockpit', 'handset', 'TORSO', 'claw(', 'crate', 'LAND', 'tiles', 'mini('] if w in comic], [])
 order = [page.index(x) for x in ['<header', 'class="intro"', 'class="totals', 'class="show', 'class="slides"', 'class="jump"', 'id="clashes"', 'id="lookup"', 'id="films"', 'id="method"', '<footer']]
 ok('blocks in the order of the Singapore site', order, sorted(order)); ok('the headline stands alone in the band', re.search(r'class="intro"><div class="wrap">(.*?)</div>', page)[1].count('<'), 2)
