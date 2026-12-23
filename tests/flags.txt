@@ -1,0 +1,620 @@
+F01-004
+F01-009
+F01-013
+F01-019
+F01-025
+F01-027
+F03-003
+F03-004
+F03-005
+F03-017
+F03-018
+F03-019
+F03-020
+F03-021
+F03-023
+F03-025
+F02-004
+F02-008
+F02-009
+F02-011
+F02-012
+F02-015
+F02-017
+F02-029
+F02-030
+F04-002
+F04-004
+F04-011
+F04-018
+F04-030
+F04-034
+F04-035
+F05-001
+F05-004
+F05-009
+F05-010
+F05-011
+F05-012
+F05-020
+F05-021
+F05-023
+F05-029
+F05-035
+F06-002
+F06-011
+F06-013
+F06-025
+F06-026
+F06-029
+F06-030
+F07-004
+F07-005
+F07-006
+F07-018
+F07-024
+F07-030
+F08-003
+F08-009
+F08-018
+F08-019
+F09-004
+F09-005
+F09-007
+F09-009
+F09-014
+F09-015
+F09-020
+F09-022
+F09-024
+F09-025
+F09-030
+F09-034
+F09-036
+F10-003
+F10-005
+F10-006
+F10-007
+F10-010
+F10-012
+F10-014
+F10-016
+F10-017
+F10-018
+F10-022
+F10-029
+F10-030
+F10-031
+F10-032
+F11-004
+F11-005
+F11-007
+F11-008
+F11-009
+F11-013
+F11-014
+F11-016
+F11-023
+F11-024
+F11-027
+F11-028
+F11-030
+F11-036
+F12-003
+F12-005
+F12-011
+F12-015
+F12-017
+F12-020
+F12-024
+F12-026
+F12-030
+F12-033
+F12-035
+F12-037
+F13-003
+F13-004
+F13-005
+F13-006
+F13-008
+F13-011
+F13-014
+F13-023
+F13-037
+F13-038
+F13-042
+F14-003
+F14-004
+F14-005
+F14-009
+F14-020
+F14-023
+F14-028
+F14-032
+F14-033
+F14-036
+F14-041
+F15-002
+F15-003
+F15-011
+F15-013
+F15-017
+F15-021
+F15-022
+F15-024
+F15-028
+F15-031
+F15-034
+F16-001
+F16-003
+F16-006
+F16-013
+F16-014
+F16-019
+F16-020
+F16-022
+F16-026
+F16-027
+F16-028
+F16-032
+F16-033
+F16-036
+F16-038
+F16-039
+F17-002
+F17-010
+F17-025
+F17-028
+F17-031
+F17-034
+F17-036
+F17-038
+F17-045
+F18-001
+F18-003
+F18-011
+F18-012
+F18-015
+F18-016
+F18-018
+F18-019
+F18-022
+F18-024
+F18-033
+F18-037
+F18-040
+F19-002
+F19-004
+F19-009
+F19-011
+F19-014
+F19-019
+F19-022
+F19-023
+F19-029
+F19-030
+F19-033
+F19-051
+F20-006
+F20-010
+F20-013
+F20-016
+F20-018
+F20-020
+F20-021
+F20-022
+F20-024
+F21-009
+F21-010
+F21-011
+F21-013
+F21-014
+F21-015
+F21-016
+F21-017
+F21-019
+F21-024
+F21-026
+F21-030
+F21-033
+F21-036
+F22-011
+F22-015
+F22-020
+F22-022
+F22-023
+F22-026
+F22-027
+F22-029
+F22-054
+F23-001
+F23-009
+F23-016
+F23-018
+F23-023
+F23-027
+F23-029
+F23-030
+F23-031
+F23-033
+F23-034
+F24-003
+F24-007
+F24-017
+F24-027
+F24-029
+F25-006
+F25-009
+F25-012
+F25-013
+F25-015
+F25-018
+F25-019
+F25-020
+F25-024
+F25-025
+F25-031
+F25-033
+F25-034
+F25-035
+F25-036
+F25-037
+F25-038
+F25-040
+F26-006
+F26-012
+F26-014
+F26-015
+F26-018
+F26-021
+F26-024
+F26-025
+F26-026
+F26-028
+F26-033
+F26-039
+F27-008
+F27-009
+F27-010
+F27-012
+F27-013
+F27-014
+F27-019
+F27-024
+F27-027
+F27-034
+F27-038
+F28-002
+F28-007
+F28-020
+F28-023
+F28-025
+F28-036
+F29-004
+F29-011
+F29-016
+F29-018
+F29-020
+F29-022
+F29-025
+F29-041
+F30-001
+F30-002
+F30-006
+F30-018
+F30-028
+F30-029
+F30-033
+F30-039
+F30-040
+F31-002
+F31-005
+F31-008
+F31-010
+F31-016
+F31-017
+F31-021
+F31-023
+F31-025
+F31-026
+F31-028
+F31-029
+F31-030
+F31-031
+F32-005
+F32-006
+F32-007
+F32-017
+F32-026
+F33-002
+F33-004
+F33-008
+F33-009
+F33-013
+F33-014
+F33-016
+F33-018
+F33-019
+F33-021
+F33-023
+F33-025
+F33-026
+F33-029
+F33-030
+F33-031
+F33-034
+F34-001
+F34-003
+F34-005
+F34-006
+F34-010
+F34-011
+F34-012
+F34-014
+F34-015
+F34-018
+F34-021
+F34-023
+F34-024
+F34-027
+F34-028
+F34-032
+F35-002
+F35-003
+F35-004
+F35-005
+F35-012
+F35-015
+F35-018
+F35-025
+F35-029
+F35-030
+F35-035
+F35-036
+F36-008
+F36-015
+F36-016
+F36-017
+F36-018
+F36-022
+F36-024
+F36-025
+F36-030
+F36-036
+F36-041
+F36-043
+F37-007
+F37-016
+F37-019
+F37-022
+F37-026
+F37-028
+F37-033
+F38-004
+F38-006
+F38-013
+F38-018
+F38-019
+F38-022
+F38-024
+F38-025
+F38-027
+F38-029
+F38-036
+F38-039
+F38-041
+F38-044
+F39-002
+F39-003
+F39-004
+F39-006
+F39-011
+F39-022
+F39-032
+F39-033
+F39-040
+F39-047
+F39-050
+F39-059
+F40-014
+F40-017
+F40-021
+F40-022
+F40-025
+F40-028
+F06-103
+F06-104
+F06-108
+F06-112
+F06-117
+F06-119
+F06-121
+F06-124
+F06-130
+F24-102
+F24-105
+F24-108
+F24-113
+F24-115
+F24-118
+F24-128
+F24-129
+F24-130
+F24-131
+F32-107
+F32-110
+F32-111
+F32-112
+F32-113
+F32-121
+F32-122
+F32-123
+F32-125
+F32-129
+clash 1 tony stark
+clash 2 natasha last call to hulk
+clash 3 when shield got the tesseract
+clash 5 bruce banner:experiment was super soldier program
+clash 6 loki
+clash 8 odin
+clash 10 fury eye loss
+clash 11 year fury learned aliens exist
+clash 12 rocket friends before guardians
+clash 16 quentin beck
+clash 17 john walker and olivia
+clash 20 darren cross
+clash 21 gamora
+clash 24 wade wilson@10005
+clash 27 soviet super soldiers
+clash 28 what powers lokis scepter
+clash 30 jarvis
+clash 31 vibranium outside wakanda
+clash 32 first super soldier
+clash 33 mjolnir
+clash 34 natasha romanoff:dreykov alive
+clash 35 galactus@828
+clash 38 bruce banner:controls hulk
+clash 39 bruce banner:hulk transformation
+clash 40 avengers
+clash 43 clint barton
+clash 45 scott lang
+clash 46 avengers tower
+clash 47 cap shield
+clash 49 mjolnir@2013
+clash 52 tesseract
+clash 54 time stone
+clash 55 ned leeds:peter parker is spider man
+clash 56 stephen strange:multiverse exists
+clash 57 stephen strange:odin location
+clash 60 bruce banner
+clash 61 loki@tva
+clash 62 mind stone
+clash 63 mjolnir
+clash 65 nick fury
+clash 66 peter parker
+clash 68 steve rogers
+clash 70 tesseract
+clash 71 thor
+clash 73 thor
+clash 74 yelena belova
+clash 75 bucky barnes
+clash 76 stephen strange
+clash 77 thaddeus ross
+clash 78 valkyrie
+clash 80 monica rambeau
+clash 81 budapest half destroyed
+clash 82 harlem rampage
+clash 84 adam warlock
+clash 85 shield
+clash 87 rocket
+rat L4
+rat L5
+rat L7
+rat L8
+rat L11
+rat STEVE
+rat MODEL
+rat PAGE
+site site-film-attribution
+site site-clash-count
+site Tony-unborn-child
+site Tony-no-birth-year
+site Tony-dialog-birthday
+site cube-blue-glow
+site cube-Pierce-title
+site cube-property-referent
+site cube-before-1942
+site cube-earlier-ownership
+site call-same-last-call
+site call-Ultron-beaten
+site call-ending
+site call-second-message
+site rat-each-needs-all-earlier
+site rat-caused-Doomsday
+site Steve-identity-never-said
+site Steve-four-fit-films
+site Steve-zero-confirmed
+site Steve-other-fled
+site Steve-still-young
+site site-things
+site site-clash-rule
+site site-Steve-75-in-ice
+site site-Banner-knowledge
+site site-film-table-definition
+site site-complete-list
+site site-108-enough
+site site-quote-matching
+site site-screen-checks
+site site-Doomsday-transcript
+site site-source-types
+site site-facts-folder
+site site-Engine-row
+site site-Homecoming-row
+site site-fan-affiliation
+site site-author-name
+site README-coverage
+site README-Lean-found-87
+site README-five
+site README-Tony-never
+site README-four-dates
+site README-Eternals-rule-breaking
+site README-quote-ownership
+site ledger-source-description
+site L2
+site L3
+site L8
+site L11
+site L20
+site L22
+site L27
+site L28
+site L29
+site L30
+site O9
+site ledger-Hulk-documents
+site ledger-Thor-Odin-ages
+site TonyBirthday-date-validity
+site TonyBirthday-opening
+site TonyBirthday-May29-source
+site HomecomingClock-M1
+site HomecomingClock-slack
+site AllFilms-coverage
+site AllFilms-generated-inputs
+site AllFilms-pair-enumeration
+site AllFilms-clash-groups
+site AllFilms-Tony-369
+site AllFilms-Tony-370
+site AllFilms-Vision-338
+site AllFilms-Monica-236
+site AllFilms-Steve-location-1193-1194
+site AllFilms-Steve-wakes-1191
+site AllFilms-Strange-1069
+site AllFilms-Fury-1160
+site AllFilms-Loki-1148
+site AllFilms-Time-Stone-931
+site AllFilms-Banner-control
+site AllFilms-Banner-transformation
+site AllFilms-Soviet-speaker-503
+site AllFilms-Soviet-program
+site AllFilms-Fury-first-alien-year
+site AllFilms-Mind-Stone-location
+site AllFilms-Bucky-358
+site AllFilms-Bucky-359
+site AllFilms-Cassie-360
+site AllFilms-Hope-361
+site AllFilms-Kate-363
+site AllFilms-Logan-364
+site AllFilms-Riri-366
+site AllFilms-Thor-368
+site AllFilms-Shang-Chi-371
+site AllFilms-Yelena-372
+site AllFilms-Galactus-524
+site AllFilms-Howard-525
+site AllFilms-Ohio-540
+site AllFilms-Ross-567
+site AllFilms-Thor-Jane-569
+site AllFilms-Klaue-574
+site AllFilms-assassinations-581
+site AllFilms-frozen-562
+site AllFilms-Homecoming-587
+site AllFilms-counts-after-corrections

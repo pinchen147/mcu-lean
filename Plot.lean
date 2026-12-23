@@ -4,8 +4,8 @@ Every plot fact is an observation: this thing had this value at this point in th
 One law connects them: **a thing changes only when a film shows it changing.**
 Two observations clash when they disagree and no film shows a change between them.
 
-Lean lists every clash, and `consistent_iff` proves the list is complete: no clashes means a full story
-exists that fits every fact, and any clash means none does. -/
+`consistent_iff` proves that this is the right test: no clashes means a full story exists that fits every fact,
+and any clash means none does. The law is our premise. Films do not promise to obey it. -/
 
 structure Obs where
   /-- index in the ledger -/
@@ -97,7 +97,7 @@ theorem consistent_iff (h kept : History) :
         hne ⟨o, ho, hs, hp.1, hp.2⟩
       simp only [e]
 
-/-- Every clashing pair in a history, once each. -/
+/-- Every clashing pair in a history, once each, as long as every fact has its own id. -/
 def clashPairs (h : History) : List (Nat × Nat) :=
   h.flatMap fun a => (h.filter fun b => decide (a.id < b.id) && decide (Clash h a b)).map fun b => (a.id, b.id)
 

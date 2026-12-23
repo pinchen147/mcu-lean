@@ -4,6 +4,8 @@ Every dated line in the ledger becomes "event b came between lo and hi months af
 Lean then (1) searches for clashes, (2) searches for the fewest lines to delete, and
 (3) proves both answers. The search is not trusted: `fewest` checks its output from scratch.
 
+Premises: our reading of each line, the story order, and how far a spoken round number may be out.
+
 Fact ids are in LEDGER.md. Films 1-23 only, and only claims about time. -/
 
 inductive Ev
@@ -58,13 +60,13 @@ def ledger (s : Int) : List Fact := [
   years s "L17" infinity endgame 5,                     -- Endgame: "Five years ago, we lost"
   ⟨"L18", false, endgame, farFromHome, 7, 9⟩,           -- Far From Home: "eight months ago"
   inYear "L19" zolaCaught 1945,                         -- Winter Soldier: "took me prisoner in 1945"
-  inYear "L20" buckyFalls 1944,                         -- Winter Soldier: museum display
+  inYear "L20" buckyFalls 1944,                         -- Winter Soldier: museum display, second-hand, not checked
   inYear "L21" vankoDefects 1963,                       -- Iron Man 2: "defected ... in 1963"
-  inYear "L22" vankoDefects 1966,                       -- Iron Man 2: newspaper
+  inYear "L22" vankoDefects 1966,                       -- Iron Man 2: newspaper, second-hand, not checked
   inYear "L23" crash 1989, years s "L24" crash marvel95 6,  -- Captain Marvel: "Six years ago. 1989."
   ⟨"L25", false, zero, parentsDie, 12*1991 + 11, 12*1991 + 11⟩,  -- Civil War: "December 16, 1991"
   inYear "L26" campLehigh 1970,                         -- Endgame: "1970"
-  ⟨"L27", false, campLehigh, tonyBorn, 0, 9⟩,           -- Endgame: Howard is about to become a father
+  ⟨"L27", false, campLehigh, tonyBorn, 0, 9⟩,           -- Endgame: Howard is about to become a father. Premise: of Tony
   inYear "L28" nanny 1983,                              -- Iron Man 3: "1983, all right?"
   ⟨"L29", false, tonyBorn, nanny, 12*14, 12*15⟩,        -- Iron Man 3: "I'm 14 years old"
   ⟨"L30", false, tonyBorn, tonyCeo, 12*21, 12*22⟩ ]     -- Iron Man: "at age 21 ... the new CEO"
@@ -280,6 +282,43 @@ theorem fewest_11 : Repairs (ledger 11) answer11.delete ∧
     ∀ D, Repairs (ledger 11) D → 4 ≤ D.length :=
   fewest (A := answer11) (by decide +kernel)
 
+/-! ## The same, without the two lines we could not check
+
+L20 (a museum display) and L22 (a newspaper) come second-hand from an article. Without them the answer is three. -/
+
+def checked (s : Int) : List Fact := (ledger s).filter fun f => f.id != "L20" && f.id != "L22"
+
+/-- Rounding out by up to 6 months. Deletes [L12, L4, L28]. -/
+def checked6 : Answer :=
+  ⟨[22, 14, 36], [(zero, 0), (announce, 24090), (ice, 23345), (wake, 24126), (newYork, 24126),
+   (bern, 23999), (ironMan3, 24161), (winterSoldier, 24179), (steveBorn, 23027), (ultron, 24180),
+   (civilWar, 24180), (homecoming, 24216), (ragnarok, 24210), (antWasp, 24210), (infinity, 24216),
+   (morag, 24168), (endgame, 24270), (farFromHome, 24277), (buckyFalls, 23339), (zolaCaught, 23340),
+   (vankoDefects, 23556), (crash, 23879), (marvel95, 23957), (parentsDie, 23903), (campLehigh, 23651),
+   (tonyBorn, 23660), (nanny, 23840), (tonyCeo, 23924)], [(newYork,
+   [(22, true), (6, false), (21, false)]), (ragnarok, [(23, false), (14, false), (11, false), (25, true), (26, true), (27, false), (7, false)]), (tonyBorn, [(35, false), (34, false), (36, true), (37, false)])]⟩
+
+theorem fewest_checked_6 : Repairs (checked 6) checked6.delete ∧
+    ∀ D, Repairs (checked 6) D → 3 ≤ D.length :=
+  fewest (A := checked6) (by decide +kernel)
+
+/-- Rounding out by up to 11 months. Deletes [L12, L10, L27]. -/
+def checked11 : Answer :=
+  ⟨[22, 20, 35], [(zero, 0), (announce, 24144), (ice, 23340), (wake, 24157), (newYork, 24157),
+   (bern, 23999), (ironMan3, 24166), (winterSoldier, 24179), (steveBorn, 23027), (ultron, 24229),
+   (civilWar, 24229), (homecoming, 24242), (ragnarok, 24242), (antWasp, 24242), (infinity, 24242),
+   (morag, 24179), (endgame, 24291), (farFromHome, 24298), (buckyFalls, 23339), (zolaCaught, 23340),
+   (vankoDefects, 23556), (crash, 23879), (marvel95, 23962), (parentsDie, 23903), (campLehigh, 23651),
+   (tonyBorn, 23639), (nanny, 23807), (tonyCeo, 23903)], [(newYork,
+   [(22, true), (6, false), (21, false)]), (newYork, [(20, true), (4, false), (14, false), (11, false),
+   (15, true), (16, true), (1, false)]), (zero, [(36, true), (37, false), (35, false), (34, false)])]⟩
+
+theorem fewest_checked_11 : Repairs (checked 11) checked11.delete ∧
+    ∀ D, Repairs (checked 11) D → 3 ≤ D.length :=
+  fewest (A := checked11) (by decide +kernel)
+
 #print axioms fewest
 #print axioms fewest_6
 #print axioms fewest_11
+#print axioms fewest_checked_6
+#print axioms fewest_checked_11
