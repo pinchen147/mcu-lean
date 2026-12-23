@@ -49,10 +49,20 @@ ok('events on the comic page', re.findall(r"'(\w+)'", re.search(r'const TALE = \
 ok('five tiles, five findings', (len(re.findall('<button role="tab"', page)), page.count('<article class="slide"')), (5, 5))
 ok('the 13 events are counted from the proof', page.count('of the 13 events above happen'), 2)
 
+for name, g in geo.items():
+    lanes = {}
+    for i, (x, y) in enumerate(g['at'][1:], 2): lanes.setdefault(y // 30, []).append((i, x))
+    ok(name + ' rows read left to right', [r for r in lanes.values() if r != sorted(r) or [x for _, x in r] != sorted(x for _, x in r)], [])
+
+# The picture for shared links
+png = open(P + '/share.png', 'rb').read()
+ok('share picture is 1200 x 630', (int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')), (1200, 630))
+ok('share picture is linked', '<meta property="og:image" content="https://mcu-lean.pinchen.me/share.png">' in page, True)
+
 # The signature, first in the footer of every page and underlined at rest
 css = open(P + '/comic.css').read()
 for f in ['index.html', '404.html']:
-    t = open(f'{P}/{f}').read(); ok(f + ' signature', '<footer><p>Made by <a class="by" href="https://pinchen.me">Pin Chen</a></p>' in t, True); ok(f + ' unofficial', 'unofficial fan project' in t, True)
+    t = open(f'{P}/{f}').read(); ok(f + ' signature', '<p class="made">Made by <a class="by" href="https://pinchen.me">Pin Chen</a></p></footer>' in t, True); ok(f + ' unofficial', 'unofficial fan project' in t, True)
 ok('signature underlined at rest', '.by{color:var(--ink);text-decoration:underline' in css, True)
 
 # Links: anchors exist, files exist here and in the repository

@@ -88,7 +88,7 @@ blockquote{margin-top:12px}blockquote p,.tv p{font-family:var(--serif)}blockquot
 thead button{background:none;border:0;padding:0;min-height:44px;font-weight:600;white-space:nowrap}[aria-sort=ascending] button::after{content:" ↑"}[aria-sort=descending] button::after{content:" ↓"}
 .proofs th,.proofs td{text-align:left}.note{color:var(--soft)}
 .q summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;font-weight:600}.q summary::after{flex:none}.q p{max-width:44em;padding-bottom:20px}code{font:.88em var(--code)}#proofs{margin:40px 0 8px;font-size:24px}
-footer{color:var(--soft);font-size:16px;padding-top:32px;padding-bottom:48px}footer p{border-top:1px solid var(--rule);padding-top:24px}
+footer{color:var(--soft);font-size:16px;padding-top:32px;padding-bottom:48px}footer p{border-top:1px solid var(--rule);padding-top:24px}footer .made{border:0;text-align:center}
 .what{min-height:60vh;padding-top:64px}.what p{margin-top:16px}
 
 dialog{border-radius:var(--r3);width:min(620px,100vw - 32px);max-height:min(860px,100dvh - 32px);border:0;padding:32px 36px;color:inherit;overflow:auto}
