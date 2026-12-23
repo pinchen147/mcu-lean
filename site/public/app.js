@@ -4,30 +4,36 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const json = id => JSON.parse($('#' + id).textContent), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
-// ---- One finding at a time
-const names = $$('.names button'), slides = $$('.slide'), pause = $('.pause'); let now = 0, timer;
+// ---- One finding at a time: 10 seconds each, 30 after a click. It waits while someone is pointing at it, using it or reading a popup
+const hero = $('.show'), names = $$('.jump button'), slides = $$('.slide'), row = $('.jump');
+let now = 0, timer = 0, held = false, hover = false, focus = false, away = false, tiles = false;
+// Side by side, all scenes share one height. Stacked, each has its own, so a scene changes by itself only while the tiles below it are out of sight
+const wide = matchMedia('(min-width:1200px)');
 function show(n) {
   now = (n + slides.length) % slides.length;
   slides.forEach((s, i) => { s.classList.toggle('on', i === now); });
   names.forEach((b, i) => { b.setAttribute('aria-selected', i === now); b.tabIndex = i === now ? 0 : -1; });
-  const b = names[now], row = b.parentNode; row.scrollTo({ left: b.offsetLeft - row.offsetLeft - 20 });
+  row.scrollTo({ left: names[now].offsetLeft });
 }
-function run(on) { clearInterval(timer); timer = on ? setInterval(() => document.hidden || $('dialog').open || show(now + 1), 8000) : 0; pause.textContent = on ? 'Pause' : 'Play'; }
-names.forEach((b, i) => { b.id = 'name-' + i; slides[i].setAttribute('role', 'tabpanel'); slides[i].setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', slides[i].id); b.onclick = () => { run(false); show(i); }; });
-$('.names').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { run(false); show(now + d); names[now].focus(); e.preventDefault(); } };
-for (const ev of ['pointerdown', 'focusin', 'input']) $('.slides').addEventListener(ev, () => { run(false); $('.show').classList.remove('frozen'); });
-pause.onclick = () => { run(!timer); $('.show').classList.toggle('frozen', !timer); }; show(0); run(!still);
+function plan() {
+  clearTimeout(timer); timer = 0;
+  if (still || hover || focus || away || (tiles && !wide.matches) || document.hidden || $('dialog').open) return;
+  timer = setTimeout(() => { held = false; show(now + 1); plan(); }, +(held ? hero.dataset.hold : hero.dataset.every));
+}
+const hold = () => { held = true; plan(); }, pick = n => { show(n); hold(); if (!wide.matches) hero.scrollIntoView({ block: 'start' }); };
+names.forEach((b, i) => { b.id = 'name-' + i; slides[i].setAttribute('role', 'tabpanel'); slides[i].setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', slides[i].id); b.onclick = () => pick(i); });
+row.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { pick(now + d); names[now].focus(); e.preventDefault(); } };
+$('.slides').addEventListener('click', hold);
+hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; plan(); } });
+hero.addEventListener('pointerleave', () => { hover = false; plan(); });
+hero.addEventListener('focusin', e => { focus = e.target.matches(':focus-visible'); plan(); });
+hero.addEventListener('focusout', () => { focus = false; plan(); });
+document.addEventListener('visibilitychange', plan); $('dialog').addEventListener('close', plan); $('dialog').addEventListener('toggle', plan);
+new IntersectionObserver(e => { away = !e.at(-1).isIntersecting; plan(); }).observe(hero);
+new IntersectionObserver(e => { tiles = e.at(-1).isIntersecting; plan(); }).observe(row); wide.addEventListener('change', plan);
+show(0);
 
-// ---- The five pictures. What falls without an event is worked out from `needs` in Rat.lean
-const data = json('data'), order = Object.keys(data.needs);
-window.fallen = start => { const out = new Set([start]); for (const k of order) if (data.needs[k].some(n => out.has(n))) out.add(k); return out; };
-for (const s of slides) {
-  const button = $('.say .act', s), said = $('.vh', s);
-  const scene = Comic[s.id]($('.stage', s), data, (text, label) => { said.textContent = text; if (label) button.textContent = label; });
-  button.onclick = scene.next;
-}
-new IntersectionObserver(e => $('.show').classList.toggle('off', !e[0].isIntersecting)).observe($('.show'));
-$('.copy').onclick = async e => { try { await navigator.clipboard.writeText($('#rat pre').textContent); e.target.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#rat pre')); e.target.textContent = 'Selected'; } };
+ratScene($('#rat .card'), json('data').needs);
 
 // ---- Rows with filters, search and pages: the same for clashes and films
 function list(section, size) {
@@ -83,7 +89,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 }
 
 // ---- Which section is on screen
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.tabs a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -65%' });
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.sections a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -65%' });
 $$('.list').forEach(s => seen.observe(s));
 
 // ---- What is Lean?
@@ -92,10 +98,14 @@ $$('.list').forEach(s => seen.observe(s));
   const ask = () => { why.hidden = true; guess.hidden = false; claim.classList.remove('hit'); };
   $$('button', guess).forEach((b, i) => b.onclick = () => { $('h3', why).textContent = (i ? 'You’re right. ' : '') + 'Lean says: not in these films.'; guess.hidden = true; why.hidden = false; claim.classList.add('hit'); why.focus({ preventScroll: true }); });
   opener.setAttribute('role', 'button'); opener.setAttribute('aria-haspopup', 'dialog');
-  opener.onclick = e => { e.preventDefault(); y0 = scrollY; ask(); box.showModal(); box.scrollTop = 0; document.documentElement.classList.add('locked'); };
+  opener.onclick = e => { e.preventDefault(); y0 = scrollY; ask(); box.showModal(); box.scrollTop = 0; };
   opener.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); opener.click(); } };
-  const restore = () => { if (box.open) return; document.documentElement.classList.remove('locked'); opener.focus({ preventScroll: true }); scrollTo({ top: y0, behavior: 'instant' }); };
+  const restore = () => { if (box.open) return; opener.focus({ preventScroll: true }); scrollTo({ top: y0, behavior: 'instant' }); };
   const shut = () => { box.close(); restore(); };
+  // The page behind stays put while its scrollbar stays visible, so opening the popup moves nothing
+  let y = 0; const keep = e => { const up = (e.deltaY ?? y - e.touches[0].clientY) < 0; if (e.touches) y = e.touches[0].clientY; if (!e.ctrlKey && (!box.contains(e.target) || (up ? box.scrollTop <= 0 : box.scrollTop + box.clientHeight >= box.scrollHeight - 1))) e.preventDefault(); };
+  box.addEventListener('touchstart', e => { y = e.touches[0].clientY; }, { passive: true }); for (const t of ['wheel', 'touchmove']) box.addEventListener(t, keep, { passive: false });
+  addEventListener('scroll', () => { if (box.open && scrollY !== y0) scrollTo({ top: y0, behavior: 'instant' }); });
   $('.x', box).onclick = shut;
   box.onclick = e => { const r = box.getBoundingClientRect(); if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) shut(); };
   box.oncancel = e => { e.preventDefault(); shut(); }; // Escape

@@ -9,20 +9,26 @@ def ok(name, got, want):
     if got != want: bad.append(f'{name}: got {got}, want {want}')
 
 # Counts, against the page and the raw ledger
-raw = sum(1 for f in os.listdir(R + '/facts') if re.fullmatch(r'[A-H]\.jsonl', f) for l in open(f'{R}/facts/{f}') if l.strip())
+raw = sum(1 for f in os.listdir(R + '/facts') if re.fullmatch(r'[A-I]\.jsonl', f) for l in open(f'{R}/facts/{f}') if l.strip() and json.loads(l).get('status') != 'unverified')
 rows = re.findall(r'<details class="row" id="(clash-\d+)" data-tag="(\w+)"', page)
-shown = sum(map(len, U['things'])); blip = sum(f[3] == 'Our note' for t in U['things'] for f in t)
-ok('facts', shown, 1653); ok('facts files, plus the nine later additions and the returns after the Blip', raw + len(ledger.EXTRA) + blip, shown); ok('things', len(U['things']), 1273); ok('clashes', len(rows), 87); ok('unexplained', sum(t == 'open' for _, t in rows), 5)
-ok('unexplained come first', [t for _, t in rows[:5]], ['open'] * 5); films = page[page.index('id="films"'):page.index('id="method"')]; ok('films', films.count('<th scope="row"'), 39); ok('names', len(U['people']), 650)
-ok('every thing has one name', sorted(i for _, x in U['people'] for i in x), list(range(1273)))
+shown = sum(map(len, U['things']))
+# Every total is worked out here from the ledger, so a corrected fact needs no change to this file
+H = ledger.load(); total = lambda label: re.search(r'<strong>([\d,]+)</strong> <span>' + label, page)[1].replace(',', '')
+want = [c for k in H for c in ledger.chapters(k, H[k]).values() if len({f['value'] for f in c}) > 1]; unexplained = sum(ledger.verdict(k)[0] == 'UNEXPLAINED' for k in H for c in ledger.chapters(k, H[k]).values() if len({f['value'] for f in c}) > 1)
+ok('facts', shown, sum(map(len, H.values()))); ok('facts files', raw, shown); ok('things', len(U['things']), len(H)); ok('clashes', len(rows), len(want)); ok('unexplained', sum(t == 'open' for _, t in rows), unexplained)
+film_count = len(U['films']) - 1; loki = sum(f[0] == film_count + 1 for t in U['things'] for f in t); must = int(re.search(r'theorem fewest_all .*?: (\d+) ≤', open(R + '/AllFilms.lean').read())[1])
+ok('the four totals', [int(total(l)) for l in ['films<', 'facts<', 'clashes<', 'unexplained clashes<']], [film_count, shown - loki, len(want), unexplained]); method = page[page.index('id="method"'):]
+ok('Method names the facts from Loki and the fewest to drop', (f'and {loki} from the series Loki' in method, f'at least {must} facts must go' in method), (True, True))
+ok('unexplained come first', [t for _, t in rows[:unexplained]], ['open'] * unexplained); films = page[page.index('id="films"'):page.index('id="method"')]; ok('films', films.count('<th scope="row"'), film_count); ok('names', f'Search {len(U["people"])} names' in page, True)
+ok('every thing has one name', sorted(i for _, x in U['people'] for i in x), list(range(len(H))))
 for t, k in re.findall(r'data-f="(\w+)"[^>]*>[^<]* <span>(\d+)</span>', page[page.index('id="clashes"'):page.index('id="lookup"')]): ok('filter ' + t, sum(x == t for _, x in rows), int(k))
 ok('facts per film add up', sum(int(x) for x in re.findall(r'</th><td data-v="(\d+)"', films)) + int(re.search(r'series Loki: (\d+) facts', films)[1]), shown)
 
 # The rat: the page's own rule for what falls, against `needs` read afresh from Rat.lean, for all 13 removals
 src = open(R + '/Rat.lean').read(); body = src[src.index('def needs'):src.index('inductive Happens')]
 needs = {m[1]: re.findall(r'\w+', m[2]) for m in re.finditer(r'\| (\w+) => \[(.*?)\]', body)}
-data = json.loads(re.search(r'id="data">(.*?)</script>', page)[1]); js = open(P + '/app.js').read(); fn = re.search(r'window\.fallen = (.*?);\n', js)[1]
-got = json.loads(subprocess.run(['node', '-e', f'const needs={json.dumps(data["needs"])},data={{needs}},order=Object.keys(needs),f={fn};console.log(JSON.stringify(Object.fromEntries(order.map(k=>[k,[...f(k)].sort()]))))'], capture_output=True, text=True, check=True).stdout)
+data = json.loads(re.search(r'id="data">(.*?)</script>', page)[1]); js = open(P + '/app.js').read(); comic = open(P + '/comic.js').read(); fn = re.search(r'const fallen = (.*?);\n', comic)[1]; tale = re.search(r'const TALE = .*?;', comic)[0]
+got = json.loads(subprocess.run(['node', '-e', f'{tale}const needs={json.dumps(data["needs"])},order=Object.keys(needs),f={fn};console.log(JSON.stringify(Object.fromEntries(order.map(k=>[k,[...f(k)].sort()]))))'], capture_output=True, text=True, check=True).stdout)
 def happens(cut):
     done = set()
     while new := {e for e, ns in needs.items() if e != cut and e not in done and set(ns) <= done}: done |= new
@@ -34,7 +40,6 @@ for k in needs: ok('without ' + k, got[k], sorted(set(needs) - happens(k))); ok(
 ok('theorem behind the popup', 'theorem no_birthday' in open(R + '/TonyBirthday.lean').read(), True)
 
 # The comic page: the bolt stays in the gutters, meets the numbers in order, and the words are the proof's events
-comic = open(P + '/comic.js').read()
 geo = json.loads(subprocess.run(['node', '-e', comic[comic.index('const PAGE = '):comic.index('function ratScene')] + 'console.log(JSON.stringify(PAGE))'], capture_output=True, text=True, check=True).stdout)
 def inside(x, y, q): return all((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0 for a, b in zip(q, q[1:] + q[:1]))
 for name, g in geo.items():
@@ -47,7 +52,11 @@ for name, g in geo.items():
     ok(name + ' bolt crosses no panel', hit, [])
 ok('events on the comic page', re.findall(r"'(\w+)'", re.search(r'const TALE = \[(.*?)\]', comic)[1]), list(needs))
 ok('five tiles, five findings', (len(re.findall('<button role="tab"', page)), page.count('<article class="slide"')), (5, 5))
-ok('the 13 events are counted from the proof', page.count('of the 13 events above happen'), 2)
+say = lambda s: len(re.sub(r'<[^>]+>', ' ', re.sub(r'<div class="page">.*?</div>|<ol .*?</ol>', '', s, flags=re.S)).split())
+slides = re.findall(r'<article class="slide" id="(\w+)">(.*?)</article>', page, re.S)
+for who, s in slides:
+    ok(who + ': at most 45 words', say(s) <= 45, True); ok(who + ': one headline, one link, one card, one small line', [len(re.findall(p, s)) for p in ['<h2', '<a ', 'class="card"', 'class="note"']], [1, 1, 1, 1]); ok(who + ': no buttons but the events', len(re.findall('<button', s)), 13 if who == 'rat' else 0)
+ok('the assumption stays with the rat', 'This assumes every link was needed.' in dict(slides)['rat'], True); ok('captions', [len(re.findall('class="cap', s)) for _, s in slides], [2, 2, 2, 0, 1])
 
 for name, g in geo.items():
     lanes = {}
@@ -60,17 +69,27 @@ def webp_size(f):
     if k == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
     if k == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, (v >> 14 & 0x3fff) + 1
     return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
-ART = dict(tony=[1, 1, 0, 0, 0], cube=[1, 1, 0, 0, 0], call=[1, 1, 0, 0, 0], rat=[1, 0, 0, 0], bench=[1, 0, 0, 0]) | {f'event-{i}': [1] for i in range(2, 14)}
+ART = dict(tony=[1, 0], cube=[1, 0], call=[1, 1, 0], rat=[1, 0], bench=[1, 0]) | {f'event-{i}': [1] for i in range(2, 14)}
 for name, described in ART.items():
     tags = re.findall(rf'<img src="/{name}\.webp(?:\?v=\w+)?" width="(\d+)" height="(\d+)"(?: loading="lazy")? alt="([^"]*)"', page); size = webp_size(f'{P}/{name}.webp')
     ok(name + ' image sizes', {(int(w), int(h)) for w, h, _ in tags}, {size}); ok(name + ' images: scenes described, crops silent', sorted((int(bool(a)) for *_, a in tags), reverse=True), described)
 ok('every image keeps its place', all(re.search(r'width="\d+" height="\d+".* alt="', i) for i in re.findall(r'<img[^>]*>', page)), True)
 ok('the rat\'s pictures load lazily', len(re.findall(r'<img src="/(?:rat|event-\d+)\.webp[^>]*loading="lazy"', page)), 13)
-panel = re.findall(r'class="ev" data-k="(\w+)"><img src="/([\w-]+)\.webp', page); ok('each event has its own picture', panel, [(k, f'event-{i}' if i > 1 else 'rat') for i, k in enumerate(needs, 1)])
-ok('sounds', re.findall(r'class="boom">([^<]+)<', page), ['CLONK!', 'CLICK!', 'CREAK!'])
-ok('live lettering', (re.findall(r'class="year">(\d+)<', page), len(re.findall(r'<q>', page))), (['1970', '1983'], 2))
+panel = re.findall(r'class="ev" data-k="(\w+)"><picture>(?:<source[^>]*>)?<img src="/([\w-]+)\.webp', page); ok('each event has its own picture', panel, [(k, f'event-{i}' if i > 1 else 'rat') for i, k in enumerate(needs, 1)])
+ok('no sound words, thumbnails, dial or yellow boxes', re.findall(r'class="(?:boom|year|flash|dial|mini|board|two|why|tell|given)\b[^"]*"', page[:page.index('<dialog')]), [])
+ok('her words are in the balloons', len(re.findall(r'<q>', page)), 2)
 ok('old drawings are gone', [w for w in ['bump', 'cake(', 'cockpit', 'handset', 'TORSO', 'claw(', 'crate', 'LAND', 'tiles', 'mini('] if w in comic], [])
-ok('motion only when wanted', '@media(prefers-reduced-motion:no-preference){.on .play .half{animation' in open(P + '/comic.css').read(), True)
+order = [page.index(x) for x in ['<header', 'class="intro"', 'class="totals', 'class="show', 'class="slides"', 'class="jump"', 'id="clashes"', 'id="lookup"', 'id="films"', 'id="method"', '<footer']]
+ok('blocks in the order of the Singapore site', order, sorted(order)); ok('the headline stands alone in the band', re.search(r'class="intro"><div class="wrap">(.*?)</div>', page)[1].count('<'), 2)
+ok('no pause button', 'class="pause"' in page, False); ok('ten seconds, thirty after a click', re.search(r'data-every="(\d+)" data-hold="(\d+)"', page).groups(), ('10000', '30000'))
+ok('nothing for the security policy to block', re.findall(r'<[^>]+ style=|<style|<script(?![^>]*src=)(?! type="application/json")|\son\w+="', page), []); ok('no style attribute from the script', re.findall(r'style="', comic + js), [])
+ok('the name of the site', ('The MCU in Lean' in page, '<title>MCU in Lean</title>' in page), (False, True))
+sheets = {f: open(f'{P}/{f}').read() for f in ['style.css', 'comic.css']}; text = page + open(P + '/404.html').read() + js + comic
+ok('every colour is in theme.css', [c for s in sheets.values() for c in re.findall(r'#[0-9a-fA-F]{3,8}\b(?=[;,)} ])|rgb\(', re.sub(r'[^{}]*\{', '{', s))], [])
+ok('no style without a use', sorted({c for s in sheets.values() for c in re.findall(r'\.([a-zA-Z][\w-]*)', re.sub(r'\{[^{}]*\}', '{}', re.sub(r'/\*.*?\*/', '', s, flags=re.S))) if not re.search(rf'\b{c}\b', text)}), [])
+ok('yellow only on captions and the current tile', sorted(x for x in set(re.findall(r'([^{}]*)\{[^{}]*background:var\(--gold\)', re.sub(r'/\*.*?\*/', '', ''.join(sheets.values()), flags=re.S)))), sorted(['\n.cap', '.ev:focus-visible span', '.jump [aria-selected=true]']))
+ok('one frame weight', sorted(set(re.findall(r'border(?:-(?:top|bottom|left|right|width))*:(\d+px)', ''.join(sheets.values())))), ['1px', '3px'])
+ok('motion only when wanted', '@media(prefers-reduced-motion:no-preference){.on .art img{animation' in open(P + '/comic.css').read(), True)
 
 # The picture for shared links
 png = open(P + '/share.png', 'rb').read()
@@ -80,9 +99,9 @@ ok('share picture is linked', '<meta property="og:image" content="https://mcu-le
 # The signature, first in the footer of every page and underlined at rest
 import hashlib
 for f in ('index.html', '404.html'):
-    refs = re.findall(r'(?:href|src)="(/[\w./-]+\.(?:css|js|webp|svg|png))(?:\?v=(\w+))?"', open(f'{P}/{f}').read())
+    refs = re.findall(r'(?:href|src|srcset)="(/[\w./-]+\.(?:css|js|webp|svg|png))(?:\?v=(\w+))?"', open(f'{P}/{f}').read())
     ok(f + ' names each file by its content', all(v == hashlib.sha256(open(P + u, 'rb').read()).hexdigest()[:10] for u, v in refs) and len(refs) > 4, True)
-css = open(P + '/comic.css').read()
+css = open(P + '/style.css').read()
 for f in ['index.html', '404.html']:
     t = open(f'{P}/{f}').read(); ok(f + ' signature', '<p class="made">Made by <a class="by" href="https://pinchen.me">Pin Chen</a></p></footer>' in t, True); ok(f + ' unofficial', 'unofficial fan project' in t, True)
 ok('signature underlined at rest', '.by{color:var(--ink);text-decoration:underline' in css, True)
