@@ -23,8 +23,6 @@ function man(o){const L=(a,b,c2,r)=>tp(a[0],a[1],r,b[0],b[1],r*.8)+tp(b[0],b[1],
 const FALL={hd:[8,8],s:[2,24],h:[-4,54],la:[[-24,16],[-38,2]],ra:[[28,26],[40,10]],ll:[[-26,66],[-22,90]],rl:[[14,74],[34,86]],tilt:20};
 const TALK={hd:[0,8],s:[0,24],h:[0,54],la:[[-24,26],[-40,8]],ra:[[24,26],[40,8]],ll:[[-9,76],[-12,100]],rl:[[9,76],[12,100]]};
 const RUN={hd:[10,8],s:[5,24],h:[-2,54],la:[[-14,40],[-24,28]],ra:[[22,38],[36,30]],ll:[[-14,74],[-34,86]],rl:[[16,70],[14,98]],tilt:10};
-const STAND={hd:[0,8],s:[0,24],h:[0,54],la:[[-14,42],[-13,58]],ra:[[14,42],[13,58]],ll:[[-6,78],[-7,100]],rl:[[6,78],[8,100]]};
-const POINT={hd:[2,8],s:[0,24],h:[-1,54],la:[[-17,40],[-12,56]],ra:[[30,20],[52,17]],ll:[[-9,78],[-13,100]],rl:[[7,78],[12,100]]};
 const at=(o,x,y,s,rot=0,col)=>g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`,man({...o,c:col}));
 
 /* ---------- Doom's eyes, one drawing per ink, in the night palette ---------- */
@@ -43,17 +41,11 @@ const E=((PA,INK,Y,R,B,O)=>[
 
 const NS = 'http://www.w3.org/2000/svg', narrow = matchMedia('(max-width:760px)');
 const cl = (name, s, x = '') => `<g class="${name}" ${x}>${s}</g>`;
-/* colour printed a little off its line */
-const q = (d, fill, w = 5, x = '') => p(d, fill, 'none', 0, `transform="translate(2.6 -2)" ${x}`) + p(d, 'none', INK, w);
 const tx = (x, y, s, size, o = {}) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${o.a || 'start'}" fill="${o.f || INK}" class="${o.c || 'let'}" ${o.x || ''}>${s}</text>`;
 const wrap = (t, w, size, k0 = .5) => { const out = ['']; for (const k of t.split(' ')) { const n = out.length - 1; (out[n] + ' ' + k).trim().length * size * k0 > w && out[n] ? out.push(k) : out[n] = (out[n] + ' ' + k).trim(); } return out; };
-/* caption box; anchored at its top left, or its bottom with up:1 */
-const cap = (x, y, w, t, o = {}) => { const z = o.z || 18, L = wrap(t, w - 24, z), h = L.length * z * 1.24 + 17; if (o.up) y -= h; return cl('cap ' + (o.c || ''), rc(x + 5, y + 6, w, h, INK) + rc(x, y, w, h, o.f || PA, INK, 3) + L.map((l, i) => tx(x + 12, y + 8 + z * 1.24 * (i + .82), l, z, { f: o.t })).join('')); };
-const snd = (x, y, s, size, o = {}) => cl('snd', g(`translate(${x} ${y}) rotate(${o.r ?? -8})`, tx(size * .07, size * .08, s, size, { c: 'sound', a: 'middle', x: `stroke="${INK}" stroke-width="${size * .22}"` }) + tx(0, 0, s, size, { c: 'sound', a: 'middle', f: o.f || Y, x: `stroke="${INK}" stroke-width="${size * .16}"` })), `style="--d:${o.d || 0}s"`);
 const pg = P => 'M' + P.map(a => a.map(f1).join(' ')).join('L') + 'Z';
 let uid = 0;
 const clip = (d, s, x = '') => { const id = 'c' + uid++; return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})" ${x}>${s}</g>`; };
-const frame = P => p(pg(P), 'none', INK, 7, 'stroke-linejoin="miter"');
 const svg = (W, H, s, label) => `<svg class="art" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${s}</svg>`;
 const pats = [['b', B, 15], ['r', R, 45], ['y', Y, 0], ['k', INK, 45], ['o', O, 30], ['w', PA, 45]].flatMap(([n, col, a]) => [[2, 1.25], [5, 2.15]].map(([k, r]) => `<pattern id="${n}${k}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><circle cx="3" cy="3" r="${r}" fill="${col}"/></pattern>`)).join('');
 const night = pats.replaceAll('id="', 'id="n').replaceAll(B, '#3f6fd8').replaceAll(R, '#6f52d6').replaceAll(Y, '#b9b0ff').replaceAll(O, '#7f78ea').replaceAll(INK, '#0b0920').replaceAll(PA, '#e6e3ff');
@@ -157,8 +149,8 @@ s.querySelector('.cut').textContent = !cut || cut === rat1 ? 'If the rat never f
   return { next: () => pull(cut ? null : rat1) };
 }
 
-/* ---------- the other four pages: two big panels, captions on black, one night colour and one sound each ---------- */
-const WHITE = '#f3f1ff', RED = '#ff8078', HUE = { tony: ['#7a4300', '#965a08', '#ab6d14'], cube: ['#054058', '#08566f', '#0e6c86'], call: ['#07463a', '#0b5c4a', '#12705b'], steve: ['#651030', '#841c40', '#9c2a50'] };
+/* ---------- the other pages: two big panels, captions on black, one night colour and one sound each ---------- */
+const WHITE = '#f3f1ff', HUE = { cube: ['#054058', '#08566f', '#0e6c86'], steve: ['#651030', '#841c40', '#9c2a50'] };
 const mini = (stage, a, b) => { const m = stage.parentElement.querySelectorAll('.mini'); m[0].innerHTML = a; m[1].innerHTML = b; };
 /* builds the page for this width, plays its moment, and replays it on a click */
 function still(stage, label, sizes, draw, say) {
@@ -170,53 +162,23 @@ function still(stage, label, sizes, draw, say) {
 /* two panels: side by side with a slanted gutter, or one above the other on a phone */
 const PAIR = [{ w: 1056, h: 550, bar: 74, z: 20, q: [[[10, 10], [540, 10], [510, 540], [10, 540]], [[558, 10], [1046, 10], [1046, 540], [528, 540]]] }, { w: 390, h: 620, bar: 58, z: 15.5, q: [[[8, 8], [382, 8], [382, 304], [8, 304]], [[8, 318], [382, 318], [382, 612], [8, 612]]] }];
 /* a panel lit from x, y, with two caption lines on black under its picture */
-const leaf = (L, i, hue, [x, y], art, a, b, col) => { const P = L.q[i], x0 = P[3][0], y0 = P[0][1], y1 = P[2][1], w = L.w / (L.w > 500 ? 2 : 1), z = L.z;
+const leaf = (L, i, hue, [x, y], art, a, b) => { const P = L.q[i], x0 = P[3][0], y0 = P[0][1], y1 = P[2][1], w = L.w / (L.w > 500 ? 2 : 1), z = L.z;
   return clip(pg(P), p(pg(P), hue[0]) + p(rays(x, y, 26, 40, 1200, .5), hue[1]) + p(dots(x0 - 10, y0, w + 40, y1 - y0, L.w > 500 ? 12 : 9, 30, (u, v) => .7 - Math.hypot(u - x, v - y) / (L.w > 500 ? 420 : 240)), hue[2]) + art) + rc(x0 - 4, y1 - L.bar, P[2][0] - x0 + 14, L.bar + 6, NI) +
-    tx(x0 + 14, y1 - L.bar + z * 1.45, a, z * .86, { f: '#b9b7cc', c: 'let nb' }) + tx(x0 + 14, y1 - L.bar + z * 2.78, b, z * 1.08, { f: col || WHITE, c: 'let nb' }); };
+    tx(x0 + 14, y1 - L.bar + z * 1.45, a, z * .86, { f: '#b9b7cc', c: 'let nb' }) + tx(x0 + 14, y1 - L.bar + z * 2.78, b, z * 1.08, { f: WHITE, c: 'let nb' }); };
 const shout = (x, y, t, z, r = -7, cls = 'clk') => cl(cls, g(`translate(${x} ${y}) rotate(${r})`, tx(0, 0, t, z, { c: 'sound', a: 'middle', f: '#fffdf0', x: `stroke="${NI}" stroke-width="${z * .24}"` })));
 
-/* ---------- 1. Tony's birthday ---------- */
-/* a waiting mother in profile, neck to thigh, about 330 x 460 */
-const DRESS = '#39a5ee', DRESS2 = '#1b6fb8';
-function bump(flat) {
-  const under = flat ? 'M296 290C300 330 296 380 300 470H100C96 440 92 410 94 380C150 420 250 380 296 290Z' : 'M412 284C412 350 356 392 306 396C300 420 302 446 306 470H100C96 440 92 410 94 380C180 420 360 390 412 284Z';
-  const shape = `M148 -20C146 40 126 92 130 150C134 206 98 250 90 320C86 370 92 420 100 470H${flat ? 300 : 306}${flat ? 'C296 380 300 330 296 290C290 240 286 196 292 150C300 118 290 96 282 60L272 -20Z' : 'C302 446 300 420 306 396C356 392 412 350 412 284C412 214 350 164 298 156C314 122 300 96 284 60L274 -20Z'}`;
-  const [hx, hy] = flat ? [236, 246] : [312, 236];
-  return p(shape, DRESS) + p(under, DRESS2) + p(shape, 'none', INK, 8) + (flat ? '' : l('M298 156C282 172 262 178 244 176', 5)) +
-    /* sleeve down the side, bare forearm, a hand resting on the bump */ p(`M190 130C176 170 176 216 196 244L${hx - 20} ${hy - 22}L${hx + 4} ${hy + 14}C${hx - 40} ${hy + 40} 196 306 162 282C126 254 128 170 140 116Z`, SK) + p(`M162 282C196 306 ${hx - 40} ${hy + 40} ${hx + 4} ${hy + 14}L${hx - 6} ${hy - 2}C${hx - 50} ${hy + 22} 200 280 150 262Z`, '#f3a08c') +
-    l(`M196 244L${hx - 20} ${hy - 22}M${hx + 4} ${hy + 14}C${hx - 40} ${hy + 40} 196 306 162 282`, 8) +
-    p('M132 60C116 130 116 196 134 244C150 254 182 250 196 240C184 196 190 150 208 100C196 54 150 34 132 60Z', DRESS, INK, 8) +
-    p(`M${hx - 26} ${hy - 22}C${hx - 6} ${hy - 40} ${hx + 24} ${hy - 44} ${hx + 48} ${hy - 34}C${hx + 62} ${hy - 26} ${hx + 60} ${hy - 14} ${hx + 48} ${hy - 13}C${hx + 60} ${hy - 6} ${hx + 58} ${hy + 8} ${hx + 45} ${hy + 8}C${hx + 52} ${hy + 18} ${hx + 44} ${hy + 28} ${hx + 32} ${hy + 25}C${hx + 30} ${hy + 36} ${hx + 16} ${hy + 38} ${hx + 6} ${hy + 30}C${hx - 6} ${hy + 26} ${hx - 14} ${hy + 14} ${hx - 26} ${hy + 10}Z`, SK, INK, 6) + l(`M${hx + 48} ${hy - 13}C${hx + 36} ${hy - 14} ${hx + 26} ${hy - 12} ${hx + 18} ${hy - 9}M${hx + 45} ${hy + 8}C${hx + 34} ${hy + 6} ${hx + 26} ${hy + 6} ${hx + 18} ${hy + 8}M${hx + 32} ${hy + 25}C${hx + 24} ${hy + 22} ${hx + 18} ${hy + 20} ${hx + 12} ${hy + 20}`, 4);
-}
-/* a cake for a 14-year-old, standing on 0,0; n candles are lit */
-function cake(n) {
-  const spot = i => i < 7 ? [-117 + i * 36, -166 - 12 * Math.sin(Math.PI * i / 6)] : [-99 + (i - 7) * 36, -146 + 10 * Math.sin(Math.PI * (i - 7) / 6)];
-  const extra = [[-140, -150], [140, -150]];
-  const one = (x, y, f, on) => (on ? p(`M${x - 5} ${y}V${y - 46}H${x + 5}V${y}Z`, f, INK, 4) + cl('flame', p(`M${x} ${y - 78}C${x + 13} ${y - 62} ${x + 9} ${y - 50} ${x} ${y - 50}C${x - 9} ${y - 50} ${x - 13} ${y - 62} ${x} ${y - 78}Z`, O, INK, 4)) : '');
-  const back = Array.from({ length: 7 }, (_, i) => one(...spot(i), i % 2 ? PA : B, true)).join(''), front = Array.from({ length: 7 }, (_, i) => one(...spot(i + 7), i % 2 ? B : PA, i + 7 < n)).join('');
-  return p('M-196 -8C-196 -26 196 -26 196 -8C196 12 110 20 0 20C-110 20 -196 12 -196 -8Z', PA, INK, 7) + p('M-160 -150V-22C-160 12 160 12 160 -22V-150Z', PA) + p('M96 -140V2C130 -2 160 -10 160 -22V-150Z', '#b3b8c2') + p('M-160 -150V-22C-160 12 160 12 160 -22V-150', 'none', INK, 8) +
-    p('M-160 -156C-160 -196 160 -196 160 -156V-122C156 -98 128 -100 124 -124C116 -128 104 -126 100 -118C98 -84 64 -84 62 -112C52 -118 40 -116 34 -110C30 -90 4 -90 0 -110C-10 -114 -24 -112 -30 -108C-32 -72 -68 -72 -70 -110C-80 -118 -92 -118 -98 -114C-104 -92 -156 -92 -160 -126Z', R, INK, 7) + l('M-146 -142C-90 -122 90 -122 146 -142', 4) + back + front + (n > 14 ? extra.slice(0, n - 14).map(a => one(...a, Y, true)).join('') : '') + tx(0, -22, 14, 72, { a: 'middle', c: 'sound' });
-}
+/* ---------- 1. Tony's birthday: the picture and its words are in the page; the badge sets a year and both captions answer ---------- */
 function birthday(stage, _, say) {
-  let y = null, root, turn = 0; mini(stage, g('translate(60 -10)', clip('M60 10H460V450H60Z', bump())), g('translate(280 380) scale(1.15)', cake(14)));
-  function build() {
-    const slim = narrow.matches, L = PAIR[+slim], D = slim ? [328, 372, .56] : [526, 384, .84];
-    stage.innerHTML = svg(L.w, L.h, rc(0, 0, L.w, L.h, NI) + `<g class="pa"></g><g class="pb"></g>` + g(`translate(${D[0]} ${D[1]}) scale(${D[2]})`, `<g class="dial" role="slider" tabindex="0" aria-label="Tony’s birth year" aria-valuemin="1966" aria-valuemax="1973">` + c(0, 0, 94, NI) + cl('rim', c(0, 0, 84, Y, NI, 5) + Array.from({ length: 16 }, (_, i) => g(`rotate(${i * 22.5})`, rc(-2.5, -80, 5, i % 2 ? 9 : 15))).join('')) + c(0, 0, 60, PA, NI, 6) + p('M-14 -108H14L0 -78Z', R, NI, 5) + tx(0, -17, 'BORN', 18, { a: 'middle' }) + `<g class="yr"></g></g>`) + (slim ? shout(338, 446, 'TICK!', 23) : shout(530, 278, 'TICK!', 38)), '');
-    root = stage.firstChild; root.setAttribute('role', 'group'); root.setAttribute('aria-label', 'Two panels. In 1970, Tony’s mother is pregnant with him. In 1983, a cake with 14 candles. A dial between them sets his birth year.'); root.L = L; root.slim = slim;
-    const d = root.querySelector('.dial'); let a0 = null, acc = 0, moved = false; const ang = e => { const r = d.querySelector('.rim').getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
-    d.onpointerdown = e => { a0 = ang(e); acc = 0; moved = false; d.setPointerCapture(e.pointerId); }; d.onpointermove = e => { if (a0 === null) return; const t = ang(e); let k = t - a0; if (k > 180) k -= 360; if (k < -180) k += 360; a0 = t; acc += k; if (Math.abs(acc) > 30) { set((y ?? 1969) + Math.sign(acc)); acc = 0; moved = true; } };
-    d.onpointerup = d.onpointercancel = () => a0 = null; d.onclick = () => { if (!moved) next(); moved = false; }; d.onkeydown = e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (k) { e.preventDefault(); set((y ?? 1969) + (y ? k : 0)); } }; paint();
+  let y = null, turn = 0; const dial = stage.querySelector('.dial'), [a, b] = stage.querySelectorAll('.cap b');
+  function set(k) {
+    if (k < 1966 || k > 1973) return; turn += Math.sign(k - (y ?? k - 1)) || 1; y = k; const born = y < 1970, wrong = y < 1968 || y > 1969, If = `If born in ${y}, he `, no = y > 1969 ? `is ${1983 - y} at most.` : `is at least ${1982 - y}.`;
+    a.textContent = If + (born ? 'is already alive.' : 'is not born yet.'); b.textContent = If + (wrong ? no : 'can be 14.'); a.classList.toggle('no', born); b.classList.toggle('no', wrong);
+    dial.querySelector('strong').textContent = y; dial.style.setProperty('--turn', turn * 45 + 'deg');
+    const t = `Born in ${y}: ${born ? 'he is already alive in 1970, which contradicts Endgame' : 'Endgame fits'}, and ${wrong ? `he ${no.slice(0, -1)} in 1983, which contradicts Iron Man 3` : 'Iron Man 3 fits'}.`; dial.setAttribute('aria-valuenow', y); dial.setAttribute('aria-valuetext', t); say(t, 'Next year');
   }
-  function paint() {
-    const { L, slim } = root, set0 = y === null, born = !set0 && y < 1970, age = 1983 - y, wrong = !set0 && y !== 1968 && y !== 1969, If = `If born in ${y}, he `, no = y > 1969 ? `is ${age} at most.` : `is at least ${age - 1}.`; sd = 5;
-    root.querySelector('.pa').innerHTML = leaf(L, 0, HUE.tony, slim ? [230, 120] : [330, 250], g(slim ? 'translate(40 6) scale(.56)' : 'translate(40 12)', cl(born ? 'sq' : '', bump(born))) + shout(slim ? 330 : 452, slim ? 58 : 92, 1970, slim ? 34 : 50, 5, 'yy'), '1970, in Endgame', set0 ? 'Tony’s mother is pregnant with him.' : If + (born ? 'is already alive.' : 'is not born yet.'), born && RED);
-    root.querySelector('.pb').innerHTML = leaf(L, 1, HUE.tony, slim ? [196, 430] : [800, 280], g(slim ? 'translate(196 536) scale(.66)' : 'translate(812 440)', cl(wrong ? 'sq' : '', cake(wrong ? age : 14))) + shout(slim ? 62 : 960, slim ? 366 : 92, 1983, slim ? 34 : 50, slim ? -5 : 5, 'yy'), '1983, in Iron Man 3', set0 ? 'Tony is 14 years old.' : If + (wrong ? no : 'can be 14.'), wrong && RED);
-    root.querySelector('.yr').innerHTML = tx(0, 21, y ?? '19??', y ? 40 : 34, { a: 'middle', c: 'sound' }); root.querySelector('.rim').style.transform = `rotate(${turn * 45}deg)`;
-    const t = set0 ? 'No year set' : `Born in ${y}: ${born ? 'he is already alive in 1970, which contradicts Endgame' : 'Endgame fits'}, and ${wrong ? `he ${no.slice(0, -1)} in 1983, which contradicts Iron Man 3` : 'Iron Man 3 fits'}.`, d = root.querySelector('.dial'); d.setAttribute('aria-valuenow', y ?? 1969); d.setAttribute('aria-valuetext', t); return t;
-  }
-  function set(k) { if (k < 1966 || k > 1973) return; turn += Math.sign(k - (y ?? k - 1)) || 1; y = k; say(paint(), 'Next year'); }
   const next = () => set(y === null ? 1969 : y === 1973 ? 1966 : y + 1);
-  narrow.addEventListener('change', build); build(); return { next };
+  dial.onclick = next; dial.onkeydown = e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (k) { e.preventDefault(); set(y ? y + k : 1969); } };
+  return { next };
 }
 
 /* ---------- 2. The Tesseract ---------- */
@@ -241,24 +203,9 @@ function tesseract(stage, _, say) {
   }, say);
 }
 
-/* ---------- 3. The last call ---------- */
-/* a jet's cockpit from the pilot's seat, 520 x 466: a windscreen, a dashboard, a control wheel. bad: rough sky and a warning light */
-function cockpit(bad) {
-  const glass = 'M36 330L84 40C200 14 320 14 436 40L484 330Z', cloud = (x, y, k, f) => g(`translate(${x} ${y}) scale(${k})`, p('M-70 20C-96 20 -96 -14 -66 -14C-62 -44 -16 -48 -6 -24C14 -44 52 -30 48 -4C78 -8 80 20 58 20Z', f, NI, 5));
-  const sky = bad ? rc(0, 0, 520, 340, '#2b3140') + cloud(110, 296, 1.1, '#59627a') + cloud(420, 286, 1.2, '#59627a') + cloud(270, 306, 1, '#7a849c') + p('M426 213L392 270H416L396 326L450 258H424L450 213Z', Y, NI, 5) : rc(0, 0, 520, 340, '#5fb6e8') + c(420, 268, 34, Y, NI, 5) + cloud(118, 300, 1.05, WHITE) + cloud(318, 306, .9, WHITE);
-  return rc(-60, -40, 660, 560, '#10332d') + clip(glass, sky) + p(glass, 'none', NI, 26) + p(glass, 'none', '#7d8aa0', 11) + p('M-60 322C120 292 400 292 580 322V520H-60Z', '#3a4456', NI, 8) +
-    /* radio, dials, lamp */ rc(214, 324, 92, 44, NI) + l('M228 336H292M228 346H292M228 356H292', 4, '#7d8aa0') + [[44, 372], [102, 366]].map(([x, y], i) => c(x, y, 25, PA, NI, 6) + l(`M${x} ${y}L${x + (bad ? 15 : -9) * (i ? -1 : 1)} ${y - 15}`, 5, R) + c(x, y, 4)).join('') + c(330, 372, 21, bad ? R : '#54c06e', NI, 6) + (bad ? tx(330, 385, '!', 34, { c: 'sound', a: 'middle', f: '#fff' }) : l('M320 373L328 381L341 363', 7, '#fff')) + [[422, 350], [450, 354], [422, 376], [450, 380]].map(([x, y], i) => c(x, y, 9, i % 3 ? B : Y, NI, 4)).join('') +
-    /* the wheel */ p('M242 392H278V520H242Z', '#59627a', NI, 7) + l('M150 376C146 440 180 456 214 446H306C340 456 374 440 370 376', 34, NI) + l('M150 376C146 440 180 456 214 446H306C340 456 374 440 370 376', 20, '#59627a');
-}
-/* what the radio says: a jagged balloon around 0,0 */
-const radio = (w, h, lines, z) => { sd = 23; const P = []; const n = 34; for (let i = 0; i < n; i++) { const t = i / n * 2 * Math.PI, k = i % 2 ? .9 : 1.07 + rnd() * .05, q0 = u => Math.sign(u) * Math.abs(u) ** .55; P.push([w * k * q0(Math.cos(t)), h * k * q0(Math.sin(t))]); }
-  return p(`M${-w * .1} ${h * .8}L0 ${h * 1.62}L${w * .1} ${h * .8}Z`, PA, NI, 6) + p(pg(P), PA, NI, 6) + p(`M${-w * .085} ${h * .7}L0 ${h * 1.5}L${w * .085} ${h * .7}Z`, PA) + lines.map((t, i) => tx(0, (i - (lines.length - 1) / 2) * z * 1.2 + z * .36, t, z, { a: 'middle' })).join(''); };
+/* ---------- 3. The last call: the picture and both quotes are in the page ---------- */
 function lastCall(stage, _, say) {
-  mini(stage, g('translate(180 30) scale(7)', phone(0, 1, Y)), g('translate(180 30) scale(7)', phone(0, 1, '#39b2ee')));
-  return still(stage, 'Two cockpits hear the same call. In Age of Ultron, the radio says “We did it. The job is finished.” In Ragnarok, it says “We don’t know where Ultron’s headed”.', PAIR.map(L => [L.w, L.h]), slim => {
-    const L = PAIR[+slim], say1 = ['“We did it.', 'The job is finished.”'], say2 = ['“We don’t know', 'where Ultron’s', 'headed ...”'], T = [[slim ? 'translate(36 2) scale(.61)' : 'translate(4 8)', slim ? [195, 86] : [264, 152], say1, 'Age of Ultron shows the call', 'Ultron is beaten.'], [slim ? 'translate(36 312) scale(.61)' : 'translate(530 8)', slim ? [195, 396] : [790, 152], say2, 'Ragnarok shows the same call', 'Ultron is still at large.']];
-    return T.map(([t, [x, y], q0, a, b], i) => leaf(L, i, HUE.call, [x, y], g(t, cockpit(i)) + g(`translate(${x} ${y})`, cl('say2 s' + i, slim ? radio(134, 58, q0, 21) : radio(196, 92, q0, 33))), a, b)).join('') + (slim ? shout(80, 190, 'KRRK!', 24) + shout(80, 500, 'KRRK!', 24) : shout(92, 322, 'KRRK!', 38) + shout(616, 322, 'KRRK!', 38));
-  }, say);
+  const next = () => { again(stage, 'play'); say('Age of Ultron: “We did it. The job is finished.” Ragnarok: “We don’t know where Ultron’s headed ...”'); }; stage.onclick = next; return { next };
 }
 
 /* ---------- 4. (page order: last) The old Steve ---------- */

@@ -54,6 +54,19 @@ for name, g in geo.items():
     for i, (x, y) in enumerate(g['at'][1:], 2): lanes.setdefault(y // 30, []).append((i, x))
     ok(name + ' rows read left to right', [r for r in lanes.values() if r != sorted(r) or [x for _, x in r] != sorted(x for _, x in r)], [])
 
+# The two printed pictures: real images that keep their place, with live lettering and nobody in them
+def webp_size(f):
+    b = open(f, 'rb').read(); k = b[12:16]
+    if k == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+    if k == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, (v >> 14 & 0x3fff) + 1
+    return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+for name in ['tony', 'call']:
+    tags = re.findall(rf'<img src="/{name}\.webp" width="(\d+)" height="(\d+)" alt="([^"]*)"', page); size = webp_size(f'{P}/{name}.webp')
+    ok(name + ' image sizes', {(int(w), int(h)) for w, h, _ in tags}, {size}); ok(name + ' images: two halves described, two crops', [bool(a) for *_, a in tags], [True, True, False, False])
+ok('live lettering', (re.findall(r'class="year">(\d+)<', page), len(re.findall(r'<q>', page))), (['1970', '1983'], 2))
+ok('old drawings are gone', [w for w in ['bump', 'cake(', 'cockpit', 'handset'] if w in comic], [])
+ok('motion only when wanted', '@media(prefers-reduced-motion:no-preference){.on .play .half{animation' in open(P + '/comic.css').read(), True)
+
 # The picture for shared links
 png = open(P + '/share.png', 'rb').read()
 ok('share picture is 1200 x 630', (int.from_bytes(png[16:20], 'big'), int.from_bytes(png[20:24], 'big')), (1200, 630))
