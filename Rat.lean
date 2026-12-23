@@ -1,7 +1,8 @@
 /-! # Who is to blame for Avengers: Doomsday?
 
-Each event lists what it needed in the story as shown. Take one event away and see what still happens.
-Sources for every link are in RAT.md. -/
+Each event lists what it needed. Take one event away and see what still happens.
+The list is our premise: we read each link from the sources in RAT.md, and we assume that nothing else could have
+done its job. Lean does not prove the links. It proves what follows from them. -/
 
 inductive Event
   | ratFreesScott | scottSuggestsTimeTravel | timeHeist
@@ -13,7 +14,7 @@ inductive Event
 
 open Event
 
-/-- What each event needed. -/
+/-- What each event needed. PREMISE: every link here is ours. -/
 def needs : Event → List Event
   | ratFreesScott => []
   | scottSuggestsTimeTravel => [ratFreesScott]
@@ -39,7 +40,7 @@ theorem need {gone : Event → Prop} {e n : Event} (h : Happens gone e) (hn : n 
 theorem here {gone : Event → Prop} {e : Event} (h : Happens gone e) : ¬ gone e := by
   cases h with | intro _ h _ => exact h
 
-/-- Nothing taken away: the film happens. -/
+/-- Nothing taken away: all 13 events happen. -/
 theorem as_shown : ∀ e, Happens (fun _ => False) e := by
   have a := Happens.intro (gone := fun _ => False) ratFreesScott id (by simp [needs])
   have b := Happens.intro scottSuggestsTimeTravel id (by simpa [needs] using a)
@@ -64,7 +65,7 @@ theorem all_need_rat {gone : Event → Prop} {e : Event} (h : Happens gone e) : 
     case ratFreesScott => exact .intro _ here all
     all_goals exact ih _ (List.mem_cons_self ..)
 
-/-- THE RAT DID IT. Take away the rat, and nothing on the list happens, whatever else you change. -/
+/-- THE RAT DID IT, given the links above. Take away the rat, and nothing on the list happens. -/
 theorem no_rat_no_doomsday {gone : Event → Prop} (g : gone ratFreesScott) : ∀ e, ¬ Happens gone e :=
   fun _ h => here (all_need_rat h) g
 
@@ -72,12 +73,12 @@ theorem no_rat_no_doomsday {gone : Event → Prop} (g : gone ratFreesScott) : �
 theorem rat_comes_first : ∀ e, needs e = [] ↔ e = ratFreesScott := by
   intro e; cases e <;> simp [needs]
 
-/-- The rat put both men at Peggy's door: Steve inside, Loki knocking. -/
+/-- Without the rat, Steve does not stay with Peggy and that Loki never meets the TVA. -/
 theorem both_men_need_rat {gone : Event → Prop} (g : gone ratFreesScott) :
     ¬ Happens gone steveStaysWithPeggy ∧ ¬ Happens gone lokiMeetsTVA :=
   ⟨no_rat_no_doomsday g _, no_rat_no_doomsday g _⟩
 
-/-- To be fair to the rat: every other link was needed too. Remove any one and the multiverse survives. -/
+/-- To be fair to the rat: every other event was needed too. Remove any one and the collapse does not happen. -/
 theorem every_link_needed (x : Event) : ¬ Happens (· = x) multiverseCollapses := by
   intro m
   have l := need m (n := doomTakesLokisHeart) (by simp [needs])

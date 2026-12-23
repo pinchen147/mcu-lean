@@ -1,42 +1,41 @@
-# Every clash Lean found
+# Every clash in the ledger
 
-1653 facts about 1273 things. 87 clashes. At least 108 facts must be thrown out, proved in `AllFilms.lean`. The verdicts are our judgement, not Lean's.
+1644 facts about 1298 things. 52 clashes. At least 56 facts must be thrown out, proved in `AllFilms.lean`. build.py lists the clashes. The verdicts are my judgement, not Lean's.
 
 | Verdict | Clashes |
 |---|---|
 | UNEXPLAINED | 5 |
-| lie or secret | 12 |
-| honest mistake | 18 |
-| rounding or loose talk | 2 |
-| moved offscreen | 42 |
-| compatible, only our labels differ | 8 |
+| lie or secret | 10 |
+| honest mistake | 14 |
+| rounding or loose talk | 1 |
+| moved offscreen | 22 |
 
 ## UNEXPLAINED
 
-**tony stark** (birth year). 14 in 1983, but not yet born in 1970. Proved in TonyBirthday.lean.
-- Endgame: 1970. "With the latter's wife Maria expecting a baby"
-- Iron Man 3: 1969. "God, my original wound. -1983, all right? - Yes. I'm 14 years old"
+**tony stark** (birth year). He is 14 in 1983, so born by 1969. In 1970 Maria is still expecting. This assumes the child is Tony. See TonyBirthday.lean.
+- Endgame: 1970 or later. "With the latter's wife Maria expecting a baby"
+- Iron Man 3: 1968 or 1969. "God, my original wound. -1983, all right? - Yes. I'm 14 years old"
 
-**natasha last call to hulk** (content). Same call, same closing words, different news. Excuse: an earlier call we never saw.
-- Age of Ultron: ultron is beaten. "We did it. The job is finished."
-- Ragnarok: ultron is on the run. "We don't know where Ultron's headed, but you're going very high, very fast."
+**natasha last call to hulk** (content). Both messages ask Hulk to "turn this bird around, okay?" because of stealth mode, but the news differs. This assumes they are one call. Excuse: there were two.
+- Age of Ultron: we did it the job is finished. "We did it. The job is finished."
+- Ragnarok: we do not know where ultron is headed. "We don't know where Ultron's headed, but you're going very high, very fast."
 
-**when shield got the tesseract** (content). "Over 70 years" before 2012 is before 1942. Howard found it after the 1945 crash. Excuse: careless talk.
+**when shield got the tesseract** (content). "Over 70 years" before 2012 is 1942 or earlier. Howard Stark fished it out after the crash of 1945. This assumes the case Pierce wants stands for the cube in it. Excuse: careless talk.
 - The First Avenger: 1945 or later. "Stark later recovers the Tesseract from the ocean floor"
-- Endgame: before 1942. "That’s been S.H.I.E.L.D. property for over 70 years."
+- Endgame: 1942 or earlier. "That’s been S.H.I.E.L.D. property for over 70 years."
 
-**year steve went in the ice** (content). Said in 2015: 75 years ago is 1940. Excuse: a round number, but 70 was both rounder and right.
+**year steve went in the ice** (content). Said in 2015, where 75 years ago is 1940. Excuse: a round number, but 70 was both rounder and right.
 - Endgame: 1945. "I went in the ice in ’45"
 - Age of Ultron: 1940. "The guy who wanted all that went in the ice 75 years ago."
 
-**bruce banner:experiment was super soldier program** (knows). Ross says Banner was never told. Steve and Coulson say he was trying to do it. Excuse: the SHIELD file is wrong.
+**bruce banner:experiment was super soldier program** (knows). Ross says Banner thought it was radiation resistance and was never told. Coulson says Banner was after Erskine's formula. Excuse: the SHIELD file is wrong.
 - The Incredible Hulk: no. "I would never have told him what the project really was."
-- The Avengers: yes. "So this Dr. Banner was trying to replicate the serum that was used on me"
+- The Avengers: yes. "Banner thought gammer radiation might hold the key to unlocking Erskine's original formula"
 
 
 ## lie or secret
 
-**loki** (alive). He faked it.
+**loki** (alive). He survived the fall in Thor. In The Dark World he faked his death.
 - Thor: no. "My Queen, I'm so sorry for your loss."
 - Thor: yes. "Loki appears in a reflection, invisible to Selvig and Fury"
 - The Dark World: no. "Your brother's not coming, is he? Loki is dead."
@@ -49,7 +48,6 @@
 - Age of Ultron: yes. "I'm just an old man who cares very much about you."
 
 **odin** (alive). Loki lied.
-- Ragnarok: yes. "I thought my father killed you a half a million years ago."
 - Thor: no. "Father is dead."
 - Thor: yes. "Thor... your father still lives."
 
@@ -57,18 +55,9 @@
 - Far From Home: drone misfire. "causes another to misfire, shooting Beck in the abdomen"
 - Far From Home: spider man. "Spider-Man was responsible for the brutal murder of Mysterio!"
 
-**fury eye loss** (cause). Fury lets the rumour live.
+**fury eye loss** (cause). A cat did it. Fury lets the rumour live.
 - Captain Marvel: goose. "Goose claws and blinds Fury's left eye while his guard is down"
-- Captain Marvel: kree torture. "the Kree burned your eye out because you refused to give them the Tesseract"
-- The Winter Soldier: trusting someone. "Last time I trusted someone, I lost an eye."
-
-**year fury learned aliens exist** (content). He met Skrulls in 1995. Fury keeping secrets from the Avengers is in character.
-- Captain Marvel: 1995. "but I can't unsee that"
-- The Avengers: 2011. "We learned that not only are we not alone"
-
-**rocket friends before guardians** (count). He hides his past; Guardians 3 is about it.
-- Guardians 3: 3. "Lylla, and Teefs... and Floor, and me"
-- Guardians of the Galaxy: 0. "they're the only friends that we ever had"
+- Captain Marvel: kree torture. "So, is it true? That the Kree burned your eye out because you refused to give them the Tesseract?"
 
 **ant man suit** (exists). Scott lied to Hank.
 - Ant-Man and the Wasp: no. "I did. I destroyed it. I swear."
@@ -82,18 +71,18 @@
 - Thor: thor. "Thor Odinson, my heir, my first-born."
 - Ragnarok: hela. "Goddess of Death. Hela. My firstborn. Your sister."
 
-**quentin beck** (origin). His whole story is fake.
+**quentin beck** (origin). His crew made the story up.
 - Far From Home: earth 833. "I'm from Earth-833."
-- Far From Home: main earth. "all disgraced former employees of Stark Industries"
+- Far From Home: a story made up by his crew. "The story you created of a soldier from another earth named Quentin fighting space monsters in Europe, is totally ridiculous!"
 
-**john walker and olivia** (title). Walker lied.
-- Thunderbolts*: together. "I have a loving wife and a son."
-- Thunderbolts*: separated. "I know it's been hard since Olivia left you and took your kid"
+**john walker and olivia** (title). Walker paints a happy home. Bucky says she left.
+- Thunderbolts*: a loving wife and a son. "I have a loving wife and a son."
+- Thunderbolts*: she left him. "I know it's been hard since Olivia left you and took your kid"
 
 
 ## honest mistake
 
-**franklin richards@828:power cosmic** (ability). Reed's tests missed it.
+**franklin richards@828:power cosmic** (ability). The tests missed it.
 - First Steps: yes. "He possesses the Power Cosmic, and he will inherit this cursed throne."
 - First Steps: no. "He's normal. We would know. I would know."
 
@@ -101,11 +90,7 @@
 - Black Widow: no. "You didn't say one word about Dreykov's daughter. You killed her"
 - Black Widow: yes. "Taskmaster is Dreykov's daughter Antonia, who suffered severe damage from the explosion"
 
-**darren cross** (alive). He shrank instead; Quantumania.
-- Ant-Man: no. "with Cross imploding due to his suit being damaged"
-- Quantumania: yes. "How are you not dead?"
-
-**gamora** (alive). The living one is the 2014 Gamora.
+**gamora** (alive). The first Gamora died. The living one is from 2014, and Quill talks as if they were one person.
 - Infinity War: no. "Thanos sacrifices his daughter by throwing her from the cliff to her death"
 - Guardians 3: no. "Because her dad threw her off a magic cliff and she died"
 - Guardians 3: no. "mourning the loss of Gamora"
@@ -119,11 +104,7 @@
 - Black Panther: no. "The king is dead."
 - Black Panther: yes. "M'Baku's men are caring for the comatose T'Challa"
 
-**wade wilson@10005** (alive). He turns up later.
-- Doomsday: no. "The subsequent detonation seems to claim the lives of Deadpool, Wolverine, and Spider-Man."
-- Doomsday: yes. "Franklin Richards, Scarlet Witch, Spider-Man, Captain Marvel, Deadpool, Wolverine, Doctor Strange, and Wong"
-
-**wanda maximoff** (alive). She survived the collapse, says the wiki on Doomsday.
+**wanda maximoff** (alive). She seemed to die in the collapse. Doomsday has her alive, and no film shows how.
 - Multiverse of Madness: no. "Maximoff sacrifices herself to destroy the castle"
 - Doomsday: yes. "Franklin Richards, Scarlet Witch, Spider-Man, Captain Marvel, Deadpool, Wolverine, Doctor Strange, and Wong"
 
@@ -131,13 +112,9 @@
 - Black Widow: abandoned by mother. "Well, my mom abandoned me in the street like garbage"
 - Black Widow: selected by red room. "You were selected by a program that assessed the genetic potential in infants"
 
-**soviet super soldiers** (content). Alexei brags, and the others were secret.
-- Civil War: more than one. "there are five more super soldiers just like him"
-- Black Widow: only alexei. "Soviet Union's first and only super soldier"
-
-**what powers lokis scepter** (content). Fury guessed.
+**what powers lokis scepter** (content). Fury thought the cube powered it.
 - The Avengers: the tesseract. "it is powered by the cube"
-- Age of Ultron: the mind stone. "It's the Mind Stone"
+- Age of Ultron: the mind stone. "Thor explains that the scepter's gem is the Mind Stone"
 
 **hydra** (exists). It hid inside SHIELD.
 - The Winter Soldier: no. "HYDRA died With the Red Skull."
@@ -145,285 +122,135 @@
 - Black Widow: yes. "Actually, it was Hydra scientists at that time"
 - Ant-Man: yes. "They're representatives of Hydra. They're not what they were."
 
-**jarvis** (exists). He survived in the network, then became Vision.
+**jarvis** (exists). Tony thought him destroyed. He had escaped into the internet.
 - Iron Man 3: yes. "Jarvis, target EXTREMIS heat signatures."
 - Age of Ultron: no. "Jarvis was the first line of defense. He would have shut Ultron down."
-- Age of Ultron: no. "I'm not Ultron. I am not Jarvis. I am... I am."
+- Age of Ultron: yes. "which survived Ultron's earlier attack by escaping into the internet"
 
-**vibranium outside wakanda** (exists). Shuri did not know about Talokan.
+**vibranium outside wakanda** (exists). Ramonda did not know about Talokan.
 - Wakanda Forever: no. "Vibranium only exists here. In Wakanda."
-- Wakanda Forever: yes. "to believe that vibranium exists outside of Wakanda"
+- Wakanda Forever: yes. "I am still struggling to believe that vibranium exists outside of Wakanda."
 
-**first super soldier** (first). The museum does not know about Schmidt.
-- The First Avenger: steve rogers. "He will be the first in a new breed of super-soldier."
-- The First Avenger: johann schmidt. "you see, I was his greatest success!"
+**first super soldier** (first). The museum skips Schmidt, who took an unfinished serum first.
+- The First Avenger: johann schmidt. "his first test subject, Johann Schmidt, underwent an imperfect version of the treatment"
 - The Winter Soldier: steve rogers. "transform him into the world's first Super-Soldier"
 
-**mjolnir** (holder). A child tells it wrong, or it moved offscreen.
+**mjolnir** (holder). A child tells the story. Hela did not steal the hammer. She caught it and broke it.
 - Thor: thor. "frees itself from the crater and returns to Thor's hand"
 - Love and Thunder: hela. "when Hela stole his hammer"
 
-**natasha romanoff:dreykov alive** (knows). She thought he was dead.
-- Black Widow: yes. "Romanoff learns the Red Room is still active and that its leader, Dreykov, is still alive"
-- Black Widow: no. "Dreykov's dead. I killed him"
-
-**galactus@828** (origin). Reed was guessing.
-- First Steps: man from another world. "I was once little like you. Billions of years ago. A man from another world"
-- First Steps: predates universe. "All evidence suggests he predates our universe, our reality."
+**rocket** (species). He denies it until he finds out in Guardians 3.
+- Guardians 3: not raccoon. "I'm not a damn raccoon"
+- Guardians 3: raccoon. "Rocket finds out he is indeed a raccoon"
 
 
 ## rounding or loose talk
 
-**bucky barnes** (birth year). A joke: "I was, like, 90."
-- Brave New World: 1917. "He's 110 years old."
-- Thunderbolts*: 1922. "High school, huh? I was, like, 90."
-
-**steve years frozen** (count). 1945 to about 2011 is 66 years; 65 and 70 both round it.
-- Endgame: 70. "Woke up 70 years later."
-- The First Avenger: 70. "You've been asleep, Cap. For almost 70 years."
+**steve years frozen** (count). 1945 to about 2011 is 66 years. Both numbers round it.
+- Endgame: about 70. "Woke up 70 years later."
+- The First Avenger: about 70. "You've been asleep, Cap. For almost 70 years."
 - Homecoming: 65. "But take it from a guy who's been frozen for 65 years..."
 
 
 ## moved offscreen
 
-**bruce banner:controls hulk** (ability).
-- The Incredible Hulk: no. "I don't want to control it. I want to get rid of it."
-- The Avengers: yes. "uses a special technique to willingly transform into the Hulk"
-
-**bruce banner:hulk transformation** (ability).
+**bruce banner:hulk transformation** (ability). Hulk would not come out in Infinity War. The two later merged in a lab.
 - Infinity War: no. "Banner finds himself unable to transform into Hulk, despite his best attempts"
-- Endgame: yes. "who merged his intellect with Hulk's physique"
+- Brand New Day: yes. "Banner reverts into Hulk after his inhibitor is destroyed"
 
-**avengers** (exists).
-- The Avengers: yes. "at such a time that a new world-threatening menace emerges, the team will reassemble"
-- Deadpool & Wolverine: yes. "Avengers are a very unique group of superheroes"
-- Infinity War: no. "The Avengers broke up."
+**avengers** (exists). They assemble in Endgame. Nobody shows them part again.
+- Endgame: yes. "Rogers calls for the Avengers to assemble"
 - Brave New World: no. "to help me rebuild the Avengers"
-- Brave New World: no. "The world needs the Avengers."
-- Thunderbolts*: no. "The Avengers are not walking through that door. We have no reliable heroes."
 - Thunderbolts*: no. "I mean, Avengers are gone. No one else is coming to save the day."
 
-**avengers initiative** (exists).
+**avengers initiative** (exists). Shut down between the two films.
 - Iron Man: yes. "wants to discuss the Avengers Initiative"
 - The Avengers: no. "The Avengers Initiative was shut down"
 
-**shield** (exists).
-- The Winter Soldier: no. "We're taking down S.H.I.E.L.D."
+**shield** (exists). It fell in The Winter Soldier and is back in Age of Ultron.
+- The Winter Soldier: no. "having been dismantled as a result of the Hydra Uprising"
 - Ant-Man and the Wasp: no. "When SHIELD collapsed, I took Ava in."
 - Age of Ultron: yes. "Fury and the revived S.H.I.E.L.D., joined by War Machine, arrive in a Helicarrier"
 
-**clint barton** (free).
+**clint barton** (free). He took a deal.
 - Civil War: yes. "Rogers and his team he freed from prison will be there"
-- Black Widow: no. "We got Barton, we got Wilson and that other guy, the incredible shrinking convict"
 - Infinity War: no. "They’re on house arrest."
 - Endgame: no. "Clint Barton, who is under house arrest following his actions"
 
-**scott lang** (free).
+**scott lang** (free). He was caught again in Civil War, escaped and took a deal.
 - Ant-Man: yes. "Scott Lang has been released from San Quentin State Prison"
 - Ant-Man and the Wasp: no. "Lang was sentenced to two years under house arrest"
-
-**scott lang** (free).
-- Ant-Man and the Wasp: yes. "a suspicious Woo to release him at the end of his house arrest"
 - Infinity War: no. "he and Scott took a deal"
 
-**avengers tower** (holder).
-- Homecoming: unknown buyer. "Tony sold Avengers Tower."
-- Deadpool & Wolverine: tony stark. "in the lobby of Stark Tower"
-- Thunderbolts*: valentina de fontaine. "We're at the old Avengers place."
-
-**cap shield** (holder).
-- The First Avenger: steve rogers. "a circular shield made of vibranium"
-- Homecoming: peter parker. "I flipped in and stole Cap's shield."
-
-**loki scepter** (holder).
+**loki scepter** (holder). Hydra has it the next time we see it.
 - The Avengers: loki. "uses the Scepter, given to him by Other"
 - The Winter Soldier: wolfgang von strucker. "Baron Strucker is holding the Scepter inside the Hydra Research Base in Sokovia"
 - Age of Ultron: wolfgang von strucker. "the Scepter is now in the possession of Baron Wolfgang von Strucker"
 
-**mjolnir@2013** (holder).
-- Endgame: thor. "reaching out to retrieve Mjølnir, finding that he remains worthy"
-- Endgame: steve rogers. "Rogers prepares to go back in time to return the Stones and Mjølnir"
-
-**power stone** (holder).
-- Guardians of the Galaxy: ronan. "Ronan embeds the Power Stone in his hammer"
+**power stone** (holder). Thanos stole it a week before Infinity War opens.
+- Guardians of the Galaxy: xandar. "Quill reveals that he had switched the containers"
 - Infinity War: thanos. "wielding the Infinity Gauntlet already housing the Power Stone"
 
-**tesseract** (holder).
+**reality stone** (holder). Thanos took it before the Guardians arrived.
+- Infinity War: taneleer tivan. "the Reality Stone’s been safely stored there with a man called the Collector"
+- Infinity War: thanos. "Thanos has already acquired the Reality Stone"
+
+**tesseract** (holder). It changed hands between films.
 - The First Avenger: howard stark. "Stark later recovers the Tesseract from the ocean floor"
 - The Avengers: howard stark. "Howard Stark fished that out of the ocean when he was looking for you"
 - Captain Marvel: mar vell. "learning that the source of the energy core is the Tesseract"
 
-**tesseract** (holder).
-- Captain Marvel: nick fury. "Goose regurgitates the Tesseract on Nick Fury's desk"
-- Thor: nick fury. "Fury shows him the Tesseract in a briefcase"
-- The Avengers: shield. "a powerful energy source being studied by S.H.I.E.L.D. on Earth"
-
-**tesseract** (holder).
+**tesseract** (holder). It changed hands between films.
 - The Avengers: thor. "So you let him take it and the war criminal, Loki"
 - Infinity War: loki. "which he had retrieved from Odin's Vault prior to Asgard's destruction"
 
-**time stone** (holder).
-- Infinity War: thanos. "Thanos agrees and inserts the Stone into the Gauntlet"
-- Multiverse of Madness: thanos. "when you gave Thanos the Time Stone"
-- No Way Home: none. "I don't have the Time Stone anymore"
-
-**ned leeds:peter parker is spider man** (knows). The memory spell.
-- Homecoming: yes. "where his best friend, Ned Leeds, discovers his secret identity"
-- No Way Home: yes. "I knew way before MJ did"
-- Far From Home: yes. "I've known first and I've known longer"
-- Brand New Day: no. "I’ve just been trying to figure out who he is."
-
-**stephen strange:multiverse exists** (knows).
-- Doctor Strange: yes. "This universe is only one of an infinite number."
-- No Way Home: no. "the Multiverse is a concept about which we know frighteningly little"
-
-**stephen strange:odin location** (knows).
-- Ragnarok: yes. "If you knew where he was, why didn't you call me?"
-- Doctor Strange: no. "So, if you've found Odin, you all will return to Asgard, probably?"
-
-**anton vanko** (location).
+**anton vanko** (location). He was deported.
 - Iron Man 2: usa. "defected and went to E.U.A. in 1963"
 - Iron Man 2: soviet union. "he was accused of spying and was deported in 1967"
 
-**bruce banner** (location).
+**bruce banner** (location). He travels between films. The Endgame line is from the Encore version.
 - The Incredible Hulk: brazil. "Banner finds a home in Rocinha, Brazil"
 - The Incredible Hulk: british columbia. "Banner is in Bella Coola, British Columbia trying to learn how to control his transformations"
 - The Avengers: kolkata. "who has been living in Kolkata, India as a doctor"
 
-**bruce banner** (location).
+**bruce banner** (location). He travels between films. The Endgame line is from the Encore version.
 - Age of Ultron: unknown quinjet. "seeking peace after the battle, gets Romanoff to safety and departs in the Quinjet"
-- Brand New Day: psychiatric ward. "is in custody, currently being transferred to a psychiatric ward"
-- Doomsday: joint base anacostia bolling. "underground laboratory cell at Joint Base Anacostia–Bolling in 2028"
+- Brand New Day: in transit to psychiatric ward. "is in custody, currently being transferred to a psychiatric ward"
+- Endgame: joint base anacostia bolling. "Banner has isolated himself inside a highly secured underground military complex located two miles beneath the surface of Joint Base Anacostia–Bolling"
 
-**loki@tva** (location).
-- Loki: end of time. "Loki rearranges the branches into a tree and takes his place at the end of time"
-- Loki: absent from tva. "It’s weird that Loki’s not here, isn’t it?"
-
-**mind stone** (location).
-- Age of Ultron: scepter. "It's the Mind Stone. It's one of the six Infinity Stones."
-- Infinity War: earth. "The Time and Mind Stones are safe on Earth."
-
-**mjolnir** (location).
-- Thor: new mexico. "banishes him to Earth, and sends his hammer, Mjølnir, after him"
-- Iron Man 2: new mexico. "they've found "it", which is revealed to be a mysterious hammer"
-- Love and Thunder: new asgard. "becomes inspired to travel to New Asgard"
-
-**natasha romanoff** (location).
+**natasha romanoff** (location). The two scenes are 21 years apart.
 - Black Widow: ohio. "young Natasha Romanoff and Yelena Belova are whisked away from their home in Ohio"
 - Black Widow: budapest. "The two reunite in Budapest, but are attacked by Black Widows"
 
-**nick fury** (location).
-- Far From Home: tony stark funeral. "I saw you at the funeral"
-- Far From Home: earth. "Nick Fury and Maria Hill arrive in the aftermath"
-- Far From Home: space station. "Nick Fury is revealed to have been on a space station the entire time"
-- No Way Home: off planet. "Nick Fury has been off-planet for the last year"
-- The Marvels: saber station. "All S.A.B.E.R. personnel must report to an evacuation pod"
-
-**peter parker** (location).
-- Homecoming: germany. "No one has actually told me why I'm in Berlin or what I'm doing."
-- Brand New Day: outer space. "registers Spider-Man's location somewhere in outer space"
-
-**steve rogers** (location).
-- The First Avenger: arctic ice. "instead crashes it on the Arctic shelf"
-- Black Widow: ice. "Captain America was still frozen in ice then"
-- The First Avenger: new york. "present-day Times Square"
-
-**steve rogers** (location).
-- Doomsday: branch 1949. "arriving in 1949 after having time traveled across the Multiverse from the Prime Universe's 2023"
-- Doomsday: earth 828. "prompting Loki to open a Timedoor into Earth-828, which Rogers and Carter escaped through"
-- Doomsday: battleworld. "Rogers competes under the moniker "Nomad."
-
-**tesseract** (location).
+**tesseract** (location). It was moved between scenes.
 - The First Avenger: odins vault. "The Tesseract was the jewel of Odin's treasure room."
 - The First Avenger: tonsberg norway. "invade a stone church in Tønsberg, Norway, seeking a mysterious cosmic artifact known as the Tesseract"
 
-**tesseract** (location).
-- The First Avenger: atlantic ocean. "burning through the plane and falling into the ocean"
+**tesseract** (location). It was moved between scenes.
+- The First Avenger: ocean. "burning through the plane and falling into the ocean"
 - Captain Marvel: mar vell orbital laboratory. "The core that powered it is in a remote location."
 - Captain Marvel: mar vell orbital laboratory. "Danvers finds the Tesseract"
-- Captain Marvel: earth. "Keep the Tesseract on Earth. Hidden."
+
+**tesseract** (location). It was moved between scenes.
+- Captain Marvel: nick fury desk. "Goose regurgitates the Tesseract on Nick Fury's desk while he is out of his office."
 - Thor: joint dark energy mission facility. "taken to the Joint Dark Energy Mission Facility where he meets Nick Fury"
 - The Avengers: joint dark energy mission facility. "the Joint Dark Energy Mission Facility in the Mojave Desert, where Dr. Selvig is researching the Tesseract"
-- The Avengers: asgard. "The Tesseract is where it belongs, Out of our reach"
-- The Dark World: asgard vault. "the Tesseract locked away in the vault"
-- The Dark World: asgard. "The Tesseract is already on Asgard."
-- Ragnarok: asgard vault. "She becomes briefly interested in the Tesseract"
 
-**thor** (location).
-- Ragnarok: sakaar. "Thor, deposited on an alien planet covered in junk: Sakaar"
-- Far From Home: off world. "What about Thor? Off-world."
-
-**natasha romanoff** (team).
+**natasha romanoff** (team). Black Widow tells how she changed sides.
 - Black Widow: red room. "The girls are given to Dreykov, who puts them through the Red Room for further training"
 - Iron Man 2: shield. "Nick Fury of S.H.I.E.L.D. and Rushman - who in reality is Natasha Romanoff"
 
-**thor** (team).
-- Endgame: guardians of the galaxy. "he abdicates to join the Guardians of the Galaxy"
-- Eternals: avengers. "Now he's a famous Avenger and won't return my calls"
-- Love and Thunder: guardians of the galaxy. "He teamed up with the Guardians of the Galaxy"
-
-**yelena belova** (team).
-- Black Widow: red room. "In Morocco, Belova is still working for the Red Room"
+**yelena belova** (team). She was hired after she got free.
+- Black Widow: none. "removes the Red Room's control over her"
 - Thunderbolts*: oxe. "continues her work as O.X.E. chairwoman Valentina Allegra de Fontaine's personal enforcer"
-- Brand New Day: new avengers. "Spider-Man consults New Avenger Yelena Belova"
 
-**bucky barnes** (title).
+**bucky barnes** (title). He ran for Congress and won between films.
 - The First Avenger: sergeant 107th. "Sergeant James Barnes, shipping out for England first thing tomorrow."
-- Black Panther: white wolf. "White Wolf!"
 - Brave New World: congressional candidate. "...future Congressman James Buchanan Barnes?"
 - Thunderbolts*: congressman. "newly-appointed Congressman Bucky Barnes move to impeach de Fontaine"
 
-**stephen strange** (title).
-- Doctor Strange: doctor. "Doctor, actually. - Well, no. Not anymore, surely."
-- Multiverse of Madness: not sorcerer supreme. "No, I'm not the Sorcerer Supreme"
-
-**thaddeus ross** (title).
-- Brave New World: former us president. "Give up your office. Accept your sentence."
-- Thunderbolts*: former president. "our last president turned into a bright red superhuman monster who nearly destroyed this city"
-
-**valkyrie** (title).
-- Endgame: ruler of new asgard. "Thor names Valkyrie as Asgard's new ruler"
-- Love and Thunder: king of asgard. "as does King Valkyrie and Foster"
-
-**wong** (title).
+**wong** (title). He got the job while Strange was gone.
 - Doctor Strange: librarian. "I'm now the guardian of these books."
 - No Way Home: sorcerer supreme. "He got it on a technicality 'cause I blipped for five years"
 - Multiverse of Madness: sorcerer supreme. "to bow in the presence of the Sorcerer Supreme"
-
-
-## compatible, only our labels differ
-
-**monica rambeau** (alive). Snapped and returned.
-- The Marvels: no. "She blipped."
-- The Marvels: yes. "When I got blipped back"
-
-**budapest half destroyed** (cause).
-- Black Widow: natasha and clint kill dreykov. "It took almost destroying the entire city just to get to him"
-- Thunderbolts*: antonia dreykov. "'Cause the dead one over there, she destroyed half of Budapest."
-
-**harlem rampage** (cause).
-- The Avengers: bruce banner. "the last time I was in New York I kind of broke Harlem"
-- Brave New World: ross pursuit of banner. "it was his relentless pursuit of Banner's Hulk that led to the rampage"
-
-**natasha joining shield** (cause).
-- Black Widow: kill dreykov mission. "Killing Dreykov was the final step in my defection to S.H.I.E.L.D."
-- The Avengers: clint barton spared her. "Agent Barton was sent to kill me, he made a different call"
-- Black Widow: kill dreykov mission. "In order to join S.H.I.E.L.D. years previously, Romanoff's mission had been to kill Dreykov"
-
-**adam warlock** (made by).
-- Guardians 2: ayesha. "I think I shall call him... Adam."
-- Guardians 3: high evolutionary. "And this one was meant to be the Warlock... the apogee of their people"
-
-**shield** (made by).
-- Iron Man 2: howard stark. "He was a founding member of shiokara."
-- The Winter Soldier: peggy carter. "Knowing that you helped found S.H.I.E.L.D. is half the reason I stay."
-- Civil War: peggy carter. "Margaret Carter was known to most as a founder of S.H.I.E.L.D"
-
-**rocket** (origin). He denies being a raccoon until Guardians 3.
-- Guardians 3: batch 89 animal experiment. "You, P13... are part of Batch 89"
-- Guardians of the Galaxy: illegal genetic cybernetic experiment. "The result of illegal genetic and cybernetic experiments on a lower life form."
-
-**rocket** (species). He denies being a raccoon until Guardians 3.
-- Guardians 3: not raccoon. "I'm not a damn raccoon"
-- Guardians 3: raccoon. "Rocket finds out he is indeed a raccoon"
 

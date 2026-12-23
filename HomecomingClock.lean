@@ -1,4 +1,6 @@
-/-! Marvel's eight-year problem, in months. Fact ids are in LEDGER.md. No calendar years are used. -/
+/-! The eight-year problem, in months. Fact ids are in LEDGER.md. No calendar years are used.
+    Homecoming's "eight years" clashes with Infinity War's "six years", because Homecoming comes first.
+    Premise: Toomes counts from the clean-up after the Battle of New York. He does not say so. -/
 
 structure Clock where
   newYork : Int       -- the Battle of New York (The Avengers)
@@ -8,7 +10,7 @@ structure Clock where
 inductive Fact | toomes | tony | order
   deriving DecidableEq
 
-/-- `slack` is how many months each man may be out when he rounds to whole years. -/
+/-- `slack` is how many months Toomes may round up, and Tony may round down. Only these two sides matter here. -/
 def Holds (slack : Int) (c : Clock) : Fact → Prop
   | .toomes => 96 - slack ≤ c.homecoming - c.newYork   -- M1: "Eight years"
   | .tony   => c.infinity - c.newYork ≤ 72 + slack     -- M2: "six years"
