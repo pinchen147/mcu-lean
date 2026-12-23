@@ -1,11 +1,11 @@
-/* Every colour and font. The page is newsprint, ink, royal blue and gold. Red text means one thing: two facts contradict each other. */
+/* Every colour and font. White paper, black ink, a royal blue cover, and gold for the thing you picked. Red text means one thing: two facts contradict each other. */
 @font-face{font-family:Anek;src:url("fonts/anek-latin.woff2") format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:Sound;src:url("fonts/stage-sound.woff2") format("woff2");font-display:swap}
 @font-face{font-family:Lettering;src:url("fonts/stage-lettering.woff2") format("woff2");font-display:swap}
 :root{color-scheme:light;
---paper:#F4E7C9;--page:#FFFAEC;--white:#FFF;--ink:#14111F;--soft:#574C3A;--rule:#DCCDA8;
---blue:#1C3F9F;--blue-dot:#2549AE;--gold:#FFD23F;--signal:#B0121A;--signal-tint:#FBE1D8;
---cream:#FFF6DC;--gone:#2A2740;--gone-text:#FF9088;--veil:rgb(20 17 31/.6);
+--paper:#FFF;--page:#FFF;--tint:#E3E9FB;--white:#FFF;--ink:#14111F;--soft:#4A4B5C;--rule:#D5D8E3;
+--cover:#1C3F9F;--cover-dot:#2549AE;--gold:#FFD23F;--signal:#B0121A;--signal-tint:#FDE3E1;
+--cream:#FFF;--gone:#2A2740;--gone-text:#FF9088;--veil:rgb(20 17 31/.6);
 --sans:Anek,-apple-system,"Segoe UI",Roboto,sans-serif;--sound:Sound,Impact,sans-serif;--letter:Lettering,"Gill Sans",sans-serif;--code:ui-monospace,Menlo,Consolas,monospace;
 --line:3px solid var(--ink);
 --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--pad:var(--s3)}
