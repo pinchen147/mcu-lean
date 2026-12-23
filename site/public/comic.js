@@ -64,5 +64,5 @@ function ratScene(stage, data, say) {
 return { tony: birthday, rat: ratScene,
   cube: replay('The same glowing cube twice. Before 1942, it is on SHIELD’s shelf. In 1945 or later, a claw lifts it from the sea floor.'),
   call: replay('Age of Ultron: “We did it. The job is finished.” Ragnarok: “We don’t know where Ultron’s headed ...”'),
-  steve: replay('Four hats on an empty bench, one for each answer that still fits the films.') };
+  steve: replay('An old man on a bench, seen from behind. Four answers still fit the films.') };
 })();
