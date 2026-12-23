@@ -33,7 +33,7 @@ def chapters(k,v):
     return c
 
 # ---- verdicts ----
-OFF='moved offscreen'; LIE='lie or secret'; ERR='honest mistake'; RND='rounding or loose talk'; LOG='compatible, only our labels differ'; OPEN='UNEXPLAINED'
+OFF='moved offscreen'; LIE='lie or secret'; ERR='honest mistake'; RND='rounding or loose talk'; LOG='compatible, only my labels differ'; OPEN='UNEXPLAINED'
 # (attribute, thing) -> verdict, reason. A clash missing from this list stops the build, so none gets a verdict by default.
 V={('birth_year','tony_stark'):(OPEN,'He is 14 in 1983, so born by 1969. In 1970 Maria is still expecting. This assumes the child is Tony. See TonyBirthday.lean.'),
 ('content','natasha_last_call_to_hulk'):(OPEN,'Both messages ask Hulk to "turn this bird around, okay?" because of stealth mode, but the news differs. This assumes they are one call. Excuse: there were two.'),
@@ -127,7 +127,7 @@ theorem fewest_all {{w : List Nat}} (r : Repairs ledger w) : {len(wrong)} ≤ w.
     obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hg; exact good_rivals (groups_good x hx)) groups_apart
   rwa [show cost (groups.map pick) = {len(wrong)} by decide +kernel] at this
 
-/-- The groups with no good explanation, by our own judgement (see CLASHES.md). -/
+/-- The groups with no good explanation, by my own judgement (see CLASHES.md). -/
 def unexplained : List (Nat × List Nat) := {fmt(opens)}
 
 theorem unexplained_clash : ∀ g, g ∈ unexplained → g ∈ groups ∧ GoodGroup g := by decide +kernel
@@ -137,7 +137,7 @@ theorem unexplained_clash : ∀ g, g ∈ unexplained → g ∈ groups ∧ GoodGr
 #print axioms unexplained_clash
 """)
     order=[OPEN,LIE,ERR,RND,OFF,LOG]; cnt=collections.Counter(r[0][0] for r in rows)
-    out=['# Every clash in the ledger','',f'{n} facts about {len(keys)} things. {len(rows)} clashes. At least {len(wrong)} facts must be thrown out, proved in `AllFilms.lean`. build.py lists the clashes. The verdicts are our judgement, not Lean\'s.','','| Verdict | Clashes |','|---|---|']+[f'| {o} | {cnt[o]} |' for o in order if cnt[o]]
+    out=['# Every clash in the ledger','',f'{n} facts about {len(keys)} things. {len(rows)} clashes. At least {len(wrong)} facts must be thrown out, proved in `AllFilms.lean`. build.py lists the clashes. The verdicts are my judgement, not Lean\'s.','','| Verdict | Clashes |','|---|---|']+[f'| {o} | {cnt[o]} |' for o in order if cnt[o]]
     for o in order:
         if not cnt[o]: continue
         out+=['',f'## {o}','']

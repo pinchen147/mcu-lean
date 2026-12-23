@@ -2,7 +2,7 @@
 
 **Question: what is to blame for *Avengers: Doomsday*?**
 
-In *Endgame* a rat steps on some controls and frees Scott Lang from the Quantum Realm. **If every link below was needed, and nothing else could have done its job, everything else rests on that.** The links are our premises, read from the sources. `Rat.lean` proves what follows from them.
+In *Endgame* a rat steps on some controls and frees Scott Lang from the Quantum Realm. **If every link below was needed, and nothing else could have done its job, everything else rests on that.** The links are my premises, read from the sources. `Rat.lean` proves what follows from them.
 
 | Event | Needed | Source |
 |---|---|---|
@@ -14,7 +14,7 @@ In *Endgame* a rat steps on some controls and frees Scott Lang from the Quantum 
 | The 2012 Loki escapes with the Tesseract | the heist | *Endgame* |
 | That Loki meets the TVA | his escape | *Loki* ([wiki](https://marvelcinematicuniverse.fandom.com/wiki/Loki)) |
 | He becomes guardian of the multiverse (he was already a god) | the TVA | *Loki*, season 2 |
-| Loki sends Steve and Peggy to Earth-828 | Steve being with Peggy, and Loki having met the TVA. We do not assume that he is guardian yet | *Doomsday* ([wiki](https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Doomsday), [recap](https://filmcolossus.com/avengers-doomsday-plot-summary/)) |
+| Loki sends Steve and Peggy to Earth-828 | Steve being with Peggy, and Loki having met the TVA. I do not assume that he is guardian yet | *Doomsday* ([wiki](https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Doomsday), [recap](https://filmcolossus.com/avengers-doomsday-plot-summary/)) |
 | Doom's reactor explodes, killing his family | their arrival | *Doomsday* ([recap](https://filmcolossus.com/avengers-doomsday-plot-summary/)) |
 | Doom wants revenge | that explosion | *Doomsday* ([recap](https://filmcolossus.com/avengers-doomsday-plot-summary/)) |
 | Doom takes Loki's heart | revenge, and Loki being guardian: holding the multiverse is what made it the World Heart | *Doomsday* ([recap](https://filmcolossus.com/avengers-doomsday-plot-summary/)) |

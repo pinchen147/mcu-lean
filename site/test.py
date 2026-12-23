@@ -56,7 +56,7 @@ say = lambda s: len(re.sub(r'<[^>]+>', ' ', re.sub(r'<div class="page">.*?</div>
 slides = re.findall(r'<article class="slide" id="(\w+)">(.*?)</article>', page, re.S)
 for who, s in slides:
     ok(who + ': at most 45 words', say(s) <= 45, True); ok(who + ': one headline, one link, one card, one small line', [len(re.findall(p, s)) for p in ['<h2', '<a ', 'class="card"', 'class="note"']], [1, 1, 1, 1]); ok(who + ': no buttons but the events', len(re.findall('<button', s)), 13 if who == 'rat' else 0)
-ok('the assumption stays with the rat', 'This assumes every link was needed.' in dict(slides)['rat'], True); ok('captions', [len(re.findall('class="cap', s)) for _, s in slides], [2, 2, 2, 0, 1])
+ok('the assumption stays with the rat', 'This assumes every link was needed.' in dict(slides)['rat'], True); ok('captions', [len(re.findall('class="cap', s)) for _, s in slides], [0, 2, 2, 2, 1])
 
 for name, g in geo.items():
     lanes = {}

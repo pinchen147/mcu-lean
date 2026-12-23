@@ -2820,7 +2820,7 @@ theorem fewest_all {w : List Nat} (r : Repairs ledger w) : 56 ≤ w.length := by
     obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hg; exact good_rivals (groups_good x hx)) groups_apart
   rwa [show cost (groups.map pick) = 56 by decide +kernel] at this
 
-/-- The groups with no good explanation, by our own judgement (see CLASHES.md). -/
+/-- The groups with no good explanation, by my own judgement (see CLASHES.md). -/
 def unexplained : List (Nat × List Nat) := [(265, [356, 357]), (405, [510, 511]), (433, [540, 541]), (437, [545, 546]), (756, [975, 976])]
 
 theorem unexplained_clash : ∀ g, g ∈ unexplained → g ∈ groups ∧ GoodGroup g := by decide +kernel

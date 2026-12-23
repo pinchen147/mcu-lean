@@ -8,8 +8,8 @@ REPO = 'https://github.com/pinchen147/mcu-lean'; BLOB = REPO + '/blob/main/'
 FILMS = re.search(r"enumerate\('([^']+)'\.split", open(R + '/build.py').read())[1].split('|')
 H = ledger.load(); N = names.Names(H); KEYS = sorted(H)
 TAG = {'UNEXPLAINED': ('open', 'Unexplained'), 'lie or secret': ('lie', 'Lie or secret'), 'honest mistake': ('error', 'Honest mistake'), 'rounding or loose talk': ('loose', 'Loose talk'),
-       'moved offscreen': ('off', 'Moved offscreen'), 'compatible, only our labels differ': ('label', 'Our labels')}
-WHY = {'off': 'It changed between scenes and no film showed the change.', 'label': 'Both can be true. We described them in different words.'}
+       'moved offscreen': ('off', 'Moved offscreen'), 'compatible, only my labels differ': ('label', 'My labels')}
+WHY = {'off': 'It changed between scenes and no film showed the change.', 'label': 'Both can be true. I described them in different words.'}
 
 def quote(f): return f['quote'].strip().strip('"“”').replace("'", '’').replace('"', '”')
 def said(f): return f'“{quote(f)}”'
@@ -64,7 +64,7 @@ def row(c):
     text = ' '.join([c['title'], *films, *(quote(f) for f in c['facts'])]).lower()
     proof = {'tony_stark': 'TonyBirthday.lean'}.get(c['key'][1], 'AllFilms.lean') if c['key'][0] == 'birth_year' else 'AllFilms.lean'
     return f'''<details class="row" id="{c['id']}" data-tag="{c['tag']}" data-text="{e(text)}"><summary><span class="tag {c['tag']}">{e(c['label'])}</span><b>{e(c['title'])}</b><span class="side">{e(side)}</span><i aria-hidden="true"></i></summary>
-<div class="open"><div class="sides">{cols}</div><p><b>Our verdict.</b> {e(c['why'])}</p><p class="src"><a href="{BLOB}{proof}">The proof</a> <a href="{BLOB}CLASHES.md">The full record</a></p></div></details>'''
+<div class="open"><div class="sides">{cols}</div><p><b>My verdict.</b> {e(c['why'])}</p><p class="src"><a href="{BLOB}{proof}">The proof</a> <a href="{BLOB}CLASHES.md">The full record</a></p></div></details>'''
 
 def filters(items): return ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if not i else "false"}">{e(l)} <span>{n}</span></button>' for i, (k, l, n) in enumerate(items))
 cnt = collections.Counter(c['tag'] for c in clashes); label = {t: l for t, l in TAG.values()}
@@ -94,7 +94,7 @@ slim = '<source media="(max-width:719px)" srcset="/rat-wide.webp" width="728" he
 panels = '\n'.join(f'<button type="button" class="ev" data-k="{k}"><picture>{slim if i == 1 else ""}<img src="/{ART(i)[0]}.webp" width="{ART(i)[1]}" height="{ART(i)[2]}" loading="lazy" alt="{ALT[i - 1]}"></picture><span>{e(cap(t))}</span></button>' for i, (k, t) in enumerate(EVENT.items(), 1))
 
 LEAN = [('AllFilms.lean', 'Every logged fact and every clash', f'At least {must} facts must go, and {must} is enough'), ('Rat.lean', 'Who caused Doomsday', 'If each link holds, no rat means none of the 13 events'),
- ('TonyBirthday.lean', 'When Tony Stark was born', 'No birthday fits both films, if the unborn baby is Tony'), ('DoomsdaySteve.lean', 'Who the old Steve was', 'Only four answers are left, given five assumptions'), ('Engine.lean', 'The dates in films 1 to 23', 'At least three dated lines must go, or four with a newspaper we could not check'),
+ ('TonyBirthday.lean', 'When Tony Stark was born', 'No birthday fits both films, if the unborn baby is Tony'), ('DoomsdaySteve.lean', 'Who the old Steve was', 'Only four answers are left, given five assumptions'), ('Engine.lean', 'The dates in films 1 to 23', 'At least three dated lines must go, or four with a newspaper I could not check'),
  ('HomecomingClock.lean', 'Homecoming against Infinity War', 'Eight years and six years cannot both be right'), ('Plot.lean', 'The rule behind every clash', 'If no facts clash, one story can fit them all')]
 lean_rows = ''.join(f'<tr><th scope="row"><a href="{BLOB}{f}">{f}</a></th><td>{e(a)}</td><td>{e(b)}</td></tr>' for f, a, b in LEAN)
 cid = lambda s, a=None: next(c['id'] for c in clashes if c['key'][1] == s and (a is None or c['key'][0] == a))

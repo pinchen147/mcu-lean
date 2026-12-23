@@ -1,6 +1,6 @@
 # Every clash in the ledger
 
-1644 facts about 1298 things. 52 clashes. At least 56 facts must be thrown out, proved in `AllFilms.lean`. build.py lists the clashes. The verdicts are our judgement, not Lean's.
+1644 facts about 1298 things. 52 clashes. At least 56 facts must be thrown out, proved in `AllFilms.lean`. build.py lists the clashes. The verdicts are my judgement, not Lean's.
 
 | Verdict | Clashes |
 |---|---|
