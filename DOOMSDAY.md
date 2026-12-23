@@ -2,13 +2,15 @@
 
 **Question: who was the old Steve who gave Sam the shield in *Endgame*?**
 
-*Doomsday* leaves Steve trapped on Battleworld, still young. Its own dialogue says the bench scene really happened. Lean proves only four answers are left (`four_answers` in `DoomsdaySteve.lean`), and that the films do not say which (`horn1` to `horn4`).
+*Doomsday* leaves Steve trapped on Battleworld, still young. Its own dialogue says the bench scene really happened. From D1 to D5 below, Lean proves that only four answers are left (`four_answers` in `DoomsdaySteve.lean`), and that D1 to D5 do not say which (`horn1` to `horn4`).
+
+D2, D3 and D5 are assumptions. The MCU Wiki's plot of *Endgame* calls the man "an elderly Rogers", so answer 4 goes against it. What stays open is which Steve he is.
 
 | Answer | What follows |
 |---|---|
 | 1. The same Steve, later | He escapes Battleworld. *Endgame* showed how his story ends seven years early. |
-| 2. Another Steve who stayed with Peggy | Nobody ever erased him, despite Loki's warning. So staying could work, and Doom's family may have died for nothing. |
-| 3. Another Steve who also fled to a different universe | He lived a long life there. If that move hurt nobody, Loki could have picked it instead of Doom's universe. |
+| 2. Another Steve who stayed with Peggy | Nobody ever erased him, although Loki warned this couple that they would be hunted. So staying might have worked, and Doom's family may have died for nothing. |
+| 3. Another Steve who left the 1949 branch | The proof only says that he left at least once before the bench. If he grew old in a harmless universe, Loki could have picked that one instead of Doom's. |
 | 4. Not Steve at all | Sam got the shield from an impostor. |
 
 ## Facts
@@ -16,15 +18,15 @@
 | id | Fact | Evidence | Kind |
 |---|---|---|---|
 | D1 | An old man gives Sam the shield in 2023, and *Doomsday* treats it as real | Sam: "But he already gave me the shield." Scott: "I don't think so. Not yet." Sam: "I'm holding it right now." ([The Direct](https://thedirect.com/article/old-steve-rogers-avengers-doomsday)) | quoted from the film |
-| D2 | Nobody erased him | He is alive and old on the bench | shown in *Endgame* |
-| D3 | If he is Steve, he danced with Peggy first | "It was beautiful." "You wanna tell me about her?" ([Endgame](https://scrapsfromtheloft.com/movies/avengers-endgame-transcript/)) | said, and shown |
+| D2 | Nobody erased him | He is alive and old on the bench | assumed from *Endgame* |
+| D3 | If he is Steve, he danced with Peggy first | "It was beautiful." "You wanna tell me about her?" ([Endgame](https://scrapsfromtheloft.com/movies/avengers-endgame-transcript/)) | assumed: we read "her" as Peggy and the dance as coming first |
 | D4 | *Doomsday* leaves its Steve on Battleworld, fighting as Nomad | [MCU Wiki](https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Doomsday) | shown |
-| D5 | Nomad is far younger than the man on the bench | [9to5Marvel](https://www.9to5marvel.com/old-steve-rogers-avengers-doomsday-russos-bench/): "still young" | shown |
-| Warning | The TVA hunts any Steve who stays | Loki: "they will hunt you down" ([Maxblizz](https://maxblizz.com/avengers-doomsday-7-minute-footage-loki-steve-peggy/)) | said (Loki). Not used as a fact in the proof; answer 2 is what defies it |
+| D5 | Nomad is younger than the man on the bench, so the bench comes later in his life | [9to5Marvel](https://www.9to5marvel.com/old-steve-rogers-avengers-doomsday-russos-bench/): "still young" | assumed from a press report |
+| Warning | The TVA will hunt this Steve and Peggy if they stay | Loki: "they will hunt you down" ([Maxblizz](https://maxblizz.com/avengers-doomsday-7-minute-footage-loki-steve-peggy/)) | said by Loki. He promises a hunt, not that it succeeds. Not used in the proof |
 
 ## Best objections
 
-- "This is just listing cases." Mostly true. The step that needs an argument is answer 1: if it is the same man, he must leave Battleworld alive. The rest shows that nothing is missing from the list.
+- "This is just listing cases." Mostly true. The step that needs an argument is answer 1: if it is the same man, he must leave Battleworld alive. The rest shows that nothing is missing from the list, given D1 to D5.
 - "Loki's warning was only about this Steve." Then answer 2 loses its sting: the other Steve was simply lucky.
 - "The old Steve was erased later." Sam still holds the shield and remembers, and *Endgame* says changing the past does not change the future.
 
@@ -39,7 +41,7 @@ Fans and outlets already argue about answers 1, 3 and 4, and the Russos are teas
 
 ## Small one: Steve's missing years
 
-[ScreenRant](https://screenrant.com/avengers-doomsday-plot-holes-confusing-moments/) says Peggy gives his age as 126. Born in 1918, leaving 2023, then 12 to 14 years with her leaves at least 7 years unexplained (`missing_years`).
+[ScreenRant](https://screenrant.com/avengers-doomsday-plot-holes-confusing-moments/) says Peggy gives his age as 126. We could not check that. If she does, and Steve was born in 1918, left in 2023 and spent at most 14 years with her, at least 7 years are unexplained (`missing_years`).
 
 ## Check in the film
 
