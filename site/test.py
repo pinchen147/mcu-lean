@@ -9,12 +9,12 @@ def ok(name, got, want):
     if got != want: bad.append(f'{name}: got {got}, want {want}')
 
 # Counts, against the page and the raw ledger
-raw = sum(1 for f in os.listdir(R + '/facts') if re.fullmatch(r'[A-H]\.jsonl', f) for l in open(f'{R}/facts/{f}') if l.strip())
+raw = sum(1 for f in os.listdir(R + '/facts') if re.fullmatch(r'[A-I]\.jsonl', f) for l in open(f'{R}/facts/{f}') if l.strip() and json.loads(l).get('status') != 'unverified')
 rows = re.findall(r'<details class="row" id="(clash-\d+)" data-tag="(\w+)"', page)
-shown = sum(map(len, U['things'])); blip = sum(f[3] == 'Our note' for t in U['things'] for f in t)
-ok('facts', shown, 1653); ok('facts files, plus the nine later additions and the returns after the Blip', raw + len(ledger.EXTRA) + blip, shown); ok('things', len(U['things']), 1273); ok('clashes', len(rows), 87); ok('unexplained', sum(t == 'open' for _, t in rows), 5)
-ok('unexplained come first', [t for _, t in rows[:5]], ['open'] * 5); films = page[page.index('id="films"'):page.index('id="method"')]; ok('films', films.count('<th scope="row"'), 39); ok('names', len(U['people']), 650)
-ok('every thing has one name', sorted(i for _, x in U['people'] for i in x), list(range(1273)))
+shown = sum(map(len, U['things']))
+ok('facts', shown, 1644); ok('facts files', raw, shown); ok('things', len(U['things']), 1298); ok('clashes', len(rows), 52); ok('unexplained', sum(t == 'open' for _, t in rows), 5)
+ok('unexplained come first', [t for _, t in rows[:5]], ['open'] * 5); films = page[page.index('id="films"'):page.index('id="method"')]; ok('films', films.count('<th scope="row"'), 39); ok('names', len(U['people']), 666)
+ok('every thing has one name', sorted(i for _, x in U['people'] for i in x), list(range(1298)))
 for t, k in re.findall(r'data-f="(\w+)"[^>]*>[^<]* <span>(\d+)</span>', page[page.index('id="clashes"'):page.index('id="lookup"')]): ok('filter ' + t, sum(x == t for _, x in rows), int(k))
 ok('facts per film add up', sum(int(x) for x in re.findall(r'</th><td data-v="(\d+)"', films)) + int(re.search(r'series Loki: (\d+) facts', films)[1]), shown)
 

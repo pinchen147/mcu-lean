@@ -11,43 +11,34 @@ TAG = {'UNEXPLAINED': ('open', 'Unexplained'), 'lie or secret': ('lie', 'Lie or 
        'moved offscreen': ('off', 'Moved offscreen'), 'compatible, only our labels differ': ('label', 'Our labels')}
 WHY = {'off': 'It changed between scenes and no film showed the change.', 'label': 'Both can be true. We described them in different words.'}
 
-def quote(f): return 'Banner brings back everyone who was snapped.' if ours(f) else f['quote'].strip().strip('"“”').replace("'", '’').replace('"', '”')
-def said(f): return quote(f) if ours(f) else f'“{quote(f)}”'
-def ours(f): return f['quote'].startswith('(Endgame: Banner')
+def quote(f): return f['quote'].strip().strip('"“”').replace("'", '’').replace('"', '”')
+def said(f): return f'“{quote(f)}”'
 def speaker(f):
-    if ours(f): return 'Our note'
     if f.get('by'): return N.top(f['by']) if f['by'] != 'narrator' else 'Narrator'
-    return 'Plot summary' if f['src'].split('.')[1] == 'wiki' else 'Dialogue'
+    return 'Dialogue' if f['src'].endswith(('.dlg.txt', '.new.txt')) else 'Plot summary' if f['src'].endswith('.wiki.txt') else 'Wiki article'
 
 # The ledger's short verdicts, said in full for a reader who has only this page
-SAY = {'When was Tony Stark born?': 'Tony is 14 in 1983, so he was born in 1968 or 1969. But his mother is still pregnant with him in 1970. TonyBirthday.lean proves that no date fits.',
- 'What did Natasha tell the Hulk on their last call?': 'Both films show the same call with the same closing words, but Natasha gives different news. One possible excuse is an earlier call that no film shows.',
- 'When did SHIELD get the Tesseract?': '“Over 70 years” before 2012 means before 1942, but Howard Stark found the Tesseract after the crash of 1945. One possible excuse is that Pierce was rounding up.',
+SAY = {'When was Tony Stark born?': 'Tony is 14 in 1983, so he was born in 1968 or 1969. But his mother is still expecting a baby in 1970. If that baby is Tony, no date fits, and TonyBirthday.lean proves it.',
+ 'What did Natasha tell the Hulk on their last call?': 'Both messages ask Hulk to turn the jet around, in almost the same words, but Natasha gives different news. One possible excuse is that there were two calls.',
+ 'When did SHIELD get the Tesseract?': '“Over 70 years” before 2012 means 1942 or earlier, but Howard Stark found the Tesseract after the crash of 1945. One possible excuse is that Pierce was rounding up.',
  'When did Steve Rogers go into the ice?': 'Steve says “75 years ago” in 2015, which means 1940. One possible excuse is that he was rounding, but “70 years” would have been both rounder and correct.',
- 'Did Bruce Banner know he was making super-soldier serum?': 'Ross says that Banner was never told. Steve and Coulson say that Banner was trying to do it. One possible excuse is that the SHIELD file is wrong.',
- 'Is Loki alive?': 'Loki faked his death.',
+ 'Did Bruce Banner know he was making super-soldier serum?': 'Ross says that Banner thought the project was about radiation resistance, and was never told. Coulson says that Banner was after the super-soldier formula. One possible excuse is that the SHIELD file is wrong.',
+ 'Is Loki alive?': 'Loki survived his fall in Thor. In The Dark World he faked his death.',
  'Is Odin alive?': 'Loki lied about Odin’s death.',
  'Who killed Quentin Beck?': 'Beck framed Peter Parker for his death.',
  'How did Nick Fury lose his eye?': 'Fury lets people believe a false story about his eye.',
- 'Did Rocket have friends before the Guardians?': 'Rocket hides his past, and Guardians 3 is about it.',
- 'Is John Walker still with his wife?': 'Walker lied about his marriage.',
- 'Which Earth is Quentin Beck from?': 'Beck made up his whole story.',
+ 'Is John Walker still with his wife?': 'Walker talks as if his home is happy. Bucky says that his wife has left.',
+ 'Which Earth is Quentin Beck from?': 'His whole story was made up.',
  'Is Antonia Dreykov alive?': 'Natasha thought she had killed Antonia.',
- 'Is Darren Cross alive?': 'Cross shrank instead of dying, as Quantumania shows.',
  'Is Janet van Dyne alive?': 'Hank did not know that Janet had survived.',
- 'Is Wade Wilson alive?': 'Wade turns up alive later.',
  'How did Natasha lose her birth family?': 'The film itself corrects the first story.',
- 'Does Ned know that Peter is Spider-Man?': 'A memory spell made Ned forget.',
- 'When was Bucky Barnes born?': 'Bucky was joking when he said “I was, like, 90.”',
  'How long was Steve Rogers frozen?': 'From 1945 to about 2011 is 66 years. Both 65 and 70 are round numbers for that.',
- 'Is Monica Rambeau alive?': 'Monica vanished in the Snap and then returned.',
- 'What powers Loki’s scepter?': 'Fury was guessing about the scepter.',
+ 'What powers Loki’s scepter?': 'Fury thought the cube powered the scepter. Its gem is the Mind Stone.',
  'Is Hydra finished?': 'Hydra was hiding inside SHIELD.',
  'Is T’Challa alive?': 'T’Challa was in a coma, not dead.',
  'Is Gamora alive?': 'The first Gamora died. The living one came from 2014.',
- 'Does baby Franklin Richards have powers?': 'Reed’s tests missed Franklin’s powers.',
- 'Does Natasha know that Dreykov is alive?': 'Natasha thought Dreykov was dead.',
- 'Who took Thor’s hammer?': 'Either a child tells the story wrong, or the hammer moved offscreen.'}
+ 'Does baby Franklin Richards have powers?': 'The tests missed Franklin’s powers.',
+ 'Who took Thor’s hammer?': 'A child tells this story. Hela did not steal the hammer. She caught it and broke it.'}
 things, clashes, people = [], [], collections.defaultdict(list)
 for i, k in enumerate(KEYS):
     base, _, rest = k[1].partition(':'); facts = []; at = {}
@@ -101,9 +92,9 @@ cap = lambda s: re.sub('^(That Loki|He) ', 'Loki ', s[0].upper() + s[1:])
 panels = '\n'.join(f'<button type="button" class="ev" data-k="{k}"><img src="/{"event-%d" % i if i > 1 else "rat"}.webp" width="{480 if i > 1 else 1000}" height="{320 if i > 1 else 1333}" loading="lazy" alt="{ALT[i - 1]}"><span>{e(cap(t))}</span></button>' for i, (k, t) in enumerate(EVENT.items(), 1))
 proof = '\n'.join(' ∨ '.join(f'¬({EVENT[n]})' for n in ns) + f' => ¬({EVENT[ev]})' for ev, ns in needs.items() if ns) + '\n\n∴ ¬(the rat) => ¬(Doomsday)   ∎'
 
-LEAN = [('AllFilms.lean', 'Every logged fact and every clash', f'At least {must} facts must go, and {must} is enough'), ('Rat.lean', 'Who caused Doomsday', 'Without the rat, none of the 13 events happens'),
- ('TonyBirthday.lean', 'When Tony Stark was born', 'No birthday fits both films'), ('DoomsdaySteve.lean', 'Who the old Steve was', 'Only four answers fit the films'), ('Engine.lean', 'The dates in films 1 to 23', 'At least four dated lines must be wrong'),
- ('HomecomingClock.lean', 'The dates in Homecoming', 'The dates inside this one film contradict each other'), ('Plot.lean', 'The rule behind every clash', 'If no facts clash, one story can fit them all')]
+LEAN = [('AllFilms.lean', 'Every logged fact and every clash', f'At least {must} facts must go, and {must} is enough'), ('Rat.lean', 'Who caused Doomsday', 'If each link holds, no rat means none of the 13 events'),
+ ('TonyBirthday.lean', 'When Tony Stark was born', 'No birthday fits both films, if the unborn baby is Tony'), ('DoomsdaySteve.lean', 'Who the old Steve was', 'Only four answers are left, given five assumptions'), ('Engine.lean', 'The dates in films 1 to 23', 'At least three dated lines must go, or four with a newspaper we could not check'),
+ ('HomecomingClock.lean', 'Homecoming against Infinity War', 'Eight years and six years cannot both be right'), ('Plot.lean', 'The rule behind every clash', 'If no facts clash, one story can fit them all')]
 lean_rows = ''.join(f'<tr><th scope="row"><a href="{BLOB}{f}">{f}</a></th><td>{e(a)}</td><td>{e(b)}</td></tr>' for f, a, b in LEAN)
 cid = lambda s, a=None: next(c['id'] for c in clashes if c['key'][1] == s and (a is None or c['key'][0] == a))
 ctx = dict(REPO=REPO, BLOB=BLOB, FACTS=f'{nfacts:,}', THINGS=f'{len(things):,}', NAMES=len(people), CLASHES=len(clashes), OPEN=cnt['open'], MUST=must, OFF=cnt['off'], ROWS='\n'.join(map(row, clashes)), CLASH_FILTERS=clash_filters,
@@ -116,7 +107,7 @@ def page(src, dst, **more):
     # Each file's address carries a hash of its content, so a browser never mixes a new page with an old stylesheet.
     t = re.sub(r'((?:href|src)=")(/[\w./-]+\.(?:css|js|webp|svg|png))"', lambda m: f'{m[1]}{m[2]}?v={hashlib.sha256(open(S + "/public" + m[2], "rb").read()).hexdigest()[:10]}"', t)
     os.makedirs(os.path.dirname(f'{S}/public/{dst}'), exist_ok=True); open(f'{S}/public/{dst}', 'w').write(t)
-page('page.html', 'index.html', TITLE='The MCU in Lean', DESC='Every Marvel Cinematic Universe film, formalized in Lean. 39 films, 1,653 facts, 87 contradictions.')
+page('page.html', 'index.html', TITLE='The MCU in Lean', DESC='Every Marvel Cinematic Universe film, formalized in Lean. 39 films and the series Loki, 1,644 facts, 52 contradictions.')
 page('404.html', '404.html', TITLE='Page not found. The MCU in Lean', DESC='Page not found.')
 json.dump(dict(films=FILMS, people=sorted(people.items(), key=lambda p: p[0].lower()), things=things), open(S + '/public/universe.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(films), 'films', nfacts, 'facts', len(things), 'things', len(clashes), 'clashes', cnt['open'], 'unexplained', len(people), 'names')

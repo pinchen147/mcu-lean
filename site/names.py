@@ -109,6 +109,6 @@ TITLE = {
  ('knows','stephen_strange:odin_location'):'Does Stephen Strange know where Odin is?', ('location','loki@tva'):'Where is Loki, after the series?', ('made_by','adam_warlock'):'Who made Adam Warlock?', ('made_by','shield'):'Who founded SHIELD?',
  ('origin','galactus@828'):'Where does Galactus come from?', ('origin','quentin_beck'):'Which Earth is Quentin Beck from?', ('origin','rocket'):'Where does Rocket come from?', ('species','rocket'):'Is Rocket a raccoon?',
  ('title','john_walker_and_olivia'):'Is John Walker still with his wife?', ('holder','tesseract'):'Who has the Tesseract?', ('location','tesseract'):'Where is the Tesseract?', ('holder','cap_shield'):'Who has Cap’s shield?',
- ('holder','loki_scepter'):'Who has Loki’s scepter?', ('holder','avengers_tower'):'Who owns Avengers Tower?', ('holder','power_stone'):'Who has the Power Stone?', ('holder','time_stone'):'Who has the Time Stone?', ('location','mind_stone'):'Where is the Mind Stone?',
+ ('holder','loki_scepter'):'Who has Loki’s scepter?', ('holder','avengers_tower'):'Who owns Avengers Tower?', ('holder','power_stone'):'Who has the Power Stone?', ('holder','reality_stone'):'Who has the Reality Stone?', ('holder','time_stone'):'Who has the Time Stone?', ('location','mind_stone'):'Where is the Mind Stone?',
 }
 def title(N, k): return TITLE.get(k) or SHORT[k[0]].format(N.one(k[1], suffix=False))
