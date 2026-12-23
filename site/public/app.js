@@ -24,9 +24,8 @@ window.fallen = start => { const out = new Set([start]); for (const k of order) 
 for (const s of slides) {
   const button = $('.say .act', s), said = $('.vh', s);
   const scene = Comic[s.id]($('.stage', s), data, (text, label) => { said.textContent = text; if (label) button.textContent = label; });
-  button.hidden = !scene.next; button.onclick = scene.next; if (scene.next) s.classList.add('drawn');
+  button.onclick = scene.next;
 }
-$$('.jump svg').forEach((n, i) => n.innerHTML = Comic.tiles[i]);
 new IntersectionObserver(e => $('.show').classList.toggle('off', !e[0].isIntersecting)).observe($('.show'));
 $('.copy').onclick = async e => { try { await navigator.clipboard.writeText($('#rat pre').textContent); e.target.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#rat pre')); e.target.textContent = 'Selected'; } };
 

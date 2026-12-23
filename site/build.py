@@ -94,6 +94,11 @@ EVENT = dict(ratFreesScott='the rat frees Scott', scottSuggestsTimeTravel='Scott
  loki2012Escapes='the 2012 Loki escapes', lokiMeetsTVA='that Loki meets the TVA', lokiBecomesGod='he becomes a god', lokiSendsSteveTo828='Loki sends Steve to Doom’s Earth', doomsReactorExplodes='Doom’s reactor explodes',
  doomWantsRevenge='Doom wants revenge', doomTakesLokisHeart='Doom takes Loki’s heart', multiverseCollapses='the multiverse collapses')
 assert set(EVENT) == set(needs) and len(needs) == 13
+# What each panel shows, for a reader who cannot see it
+ALT = ['A scruffy rat grins and presses a big yellow button.', 'The hands of a watch spin backwards.', 'A robber’s sack is full of ticking clocks.', 'Six bright gems lie in an open case.', 'Two pairs of shoes dance beside a gramophone.', 'A glowing blue cube slides away.',
+ 'A judge’s hammer smashes a clock.', 'An empty golden throne stands in the roots of a glowing green tree.', 'A red suitcase flies out of a door towards another Earth.', 'A metal reactor bursts open.', 'An iron fist hits a table next to a cracked picture frame.', 'An iron hand crushes a green crystal heart.', 'Two Earths crash into each other.']
+cap = lambda s: re.sub('^(That Loki|He) ', 'Loki ', s[0].upper() + s[1:])
+panels = '\n'.join(f'<button type="button" class="ev" data-k="{k}"><img src="/{"event-%d" % i if i > 1 else "rat"}.webp" width="{480 if i > 1 else 1000}" height="{320 if i > 1 else 1333}" loading="lazy" alt="{ALT[i - 1]}"><span>{e(cap(t))}</span></button>' for i, (k, t) in enumerate(EVENT.items(), 1))
 proof = '\n'.join(' ∨ '.join(f'¬({EVENT[n]})' for n in ns) + f' => ¬({EVENT[ev]})' for ev, ns in needs.items() if ns) + '\n\n∴ ¬(the rat) => ¬(Doomsday)   ∎'
 
 LEAN = [('AllFilms.lean', 'Every logged fact and every clash', f'At least {must} facts must go, and {must} is enough'), ('Rat.lean', 'Who caused Doomsday', 'Without the rat, none of the 13 events happens'),
@@ -102,7 +107,7 @@ LEAN = [('AllFilms.lean', 'Every logged fact and every clash', f'At least {must}
 lean_rows = ''.join(f'<tr><th scope="row"><a href="{BLOB}{f}">{f}</a></th><td>{e(a)}</td><td>{e(b)}</td></tr>' for f, a, b in LEAN)
 cid = lambda s, a=None: next(c['id'] for c in clashes if c['key'][1] == s and (a is None or c['key'][0] == a))
 ctx = dict(REPO=REPO, BLOB=BLOB, FACTS=f'{nfacts:,}', THINGS=f'{len(things):,}', NAMES=len(people), CLASHES=len(clashes), OPEN=cnt['open'], MUST=must, OFF=cnt['off'], ROWS='\n'.join(map(row, clashes)), CLASH_FILTERS=clash_filters,
- FILM_ROWS=film_rows, FILM_FILTERS=film_filters, LOKI=f'{loki[2]} facts and {loki[3]} clash' + 'es' * (loki[3] != 1), FILMFACTS=f'{nfacts - loki[2]:,}', PROOF=e(proof), LEAN_ROWS=lean_rows, C_TONY=cid('tony_stark', 'birth_year'), C_CUBE=cid('when_shield_got_the_tesseract'),
+ FILM_ROWS=film_rows, FILM_FILTERS=film_filters, LOKI=f'{loki[2]} facts and {loki[3]} clash' + 'es' * (loki[3] != 1), FILMFACTS=f'{nfacts - loki[2]:,}', PROOF=e(proof), PANELS=panels, LEAN_ROWS=lean_rows, C_TONY=cid('tony_stark', 'birth_year'), C_CUBE=cid('when_shield_got_the_tesseract'),
  C_CALL=cid('natasha_last_call_to_hulk'), C_ICE=cid('year_steve_went_in_the_ice'), C_SERUM=cid('bruce_banner:experiment_was_super_soldier_program'), C_ODIN=cid('odin:firstborn'),
  DATA=json.dumps(dict(needs=needs, events=EVENT), ensure_ascii=False), MARK=open(S + '/public/mark.svg').read().strip())
 def page(src, dst, **more):
