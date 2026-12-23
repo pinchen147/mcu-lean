@@ -109,7 +109,7 @@ def page(src, dst, **more):
     c = {**ctx, **more}; t = open(f'{S}/{src}').read(); t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(c[m[1]]), t.replace('{{HEAD}}', open(S + '/head.html').read()))
     t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(c[m[1]]), t)
     os.makedirs(os.path.dirname(f'{S}/public/{dst}'), exist_ok=True); open(f'{S}/public/{dst}', 'w').write(t)
-page('page.html', 'index.html', TITLE='The MCU in Lean', DESC='39 Marvel films and the series Loki, written as facts and checked by Lean, a proof checker.')
+page('page.html', 'index.html', TITLE='The MCU in Lean', DESC='The entire Marvel Cinematic Universe, formalized in Lean. 39 films, 1,653 facts, 87 contradictions.')
 page('404.html', '404.html', TITLE='Page not found. The MCU in Lean', DESC='Page not found.')
 json.dump(dict(films=FILMS, people=sorted(people.items(), key=lambda p: p[0].lower()), things=things), open(S + '/public/universe.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(films), 'films', nfacts, 'facts', len(things), 'things', len(clashes), 'clashes', cnt['open'], 'unexplained', len(people), 'names')
