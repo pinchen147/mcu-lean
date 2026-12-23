@@ -61,7 +61,7 @@ def webp_size(f):
     if k == b'VP8L': v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, (v >> 14 & 0x3fff) + 1
     return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
 for name in ['tony', 'call']:
-    tags = re.findall(rf'<img src="/{name}\.webp" width="(\d+)" height="(\d+)" alt="([^"]*)"', page); size = webp_size(f'{P}/{name}.webp')
+    tags = re.findall(rf'<img src="/{name}\.webp(?:\?v=\w+)?" width="(\d+)" height="(\d+)" alt="([^"]*)"', page); size = webp_size(f'{P}/{name}.webp')
     ok(name + ' image sizes', {(int(w), int(h)) for w, h, _ in tags}, {size}); ok(name + ' images: two halves described, two crops', [bool(a) for *_, a in tags], [True, True, False, False])
 ok('live lettering', (re.findall(r'class="year">(\d+)<', page), len(re.findall(r'<q>', page))), (['1970', '1983'], 2))
 ok('old drawings are gone', [w for w in ['bump', 'cake(', 'cockpit', 'handset'] if w in comic], [])
@@ -73,6 +73,10 @@ ok('share picture is 1200 x 630', (int.from_bytes(png[16:20], 'big'), int.from_b
 ok('share picture is linked', '<meta property="og:image" content="https://mcu-lean.pinchen.me/share.png">' in page, True)
 
 # The signature, first in the footer of every page and underlined at rest
+import hashlib
+for f in ('index.html', '404.html'):
+    refs = re.findall(r'(?:href|src)="(/[\w./-]+\.(?:css|js|webp|svg|png))(?:\?v=(\w+))?"', open(f'{P}/{f}').read())
+    ok(f + ' names each file by its content', all(v == hashlib.sha256(open(P + u, 'rb').read()).hexdigest()[:10] for u, v in refs) and len(refs) > 4, True)
 css = open(P + '/comic.css').read()
 for f in ['index.html', '404.html']:
     t = open(f'{P}/{f}').read(); ok(f + ' signature', '<p class="made">Made by <a class="by" href="https://pinchen.me">Pin Chen</a></p></footer>' in t, True); ok(f + ' unofficial', 'unofficial fan project' in t, True)
@@ -85,7 +89,7 @@ for f in ['index.html', '404.html']:
         h = html.unescape(h)
         if h.startswith('#'): ok('anchor ' + h, h[1:] in ids, True)
         elif h.startswith('/#'): ok('anchor ' + h, f' id="{h[2:]}"' in page, True)
-        elif h.startswith('/'): ok('file ' + h, os.path.exists(P + (h if h != '/' else '/index.html')), True)
+        elif h.startswith('/'): ok('file ' + h, os.path.exists(P + (h.split('?')[0] if h != '/' else '/index.html')), True)
         elif m := re.match(r'https://github\.com/pinchen147/mcu-lean/(?:blob|tree)/main/(.+)', h): ok('repository ' + m[1], os.path.exists(f'{R}/{m[1]}'), True)
 ok('no template left', '{{' in page, False)
 words = len(re.sub(r'<[^>]+>', ' ', page[page.index('<h2 id="lean-h"'):page.index('</dialog>')]).split()); ok('popup is short', words <= 90, True)

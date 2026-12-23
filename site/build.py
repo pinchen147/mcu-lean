@@ -1,6 +1,6 @@
 """Builds the site from the ledger. Usage: python3 site/build.py
 Reads ../facts through ../build.py and Rat.lean. Writes public/index.html, public/404.html and public/universe.json."""
-import sys, os, json, re, html, collections
+import sys, os, json, re, html, collections, hashlib
 S = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(S); sys.dont_write_bytecode = True; sys.path[:0] = [R, S]
 import build as ledger, names
 e = lambda s: html.escape(str(s), quote=True)
@@ -108,6 +108,8 @@ ctx = dict(REPO=REPO, BLOB=BLOB, FACTS=f'{nfacts:,}', THINGS=f'{len(things):,}',
 def page(src, dst, **more):
     c = {**ctx, **more}; t = open(f'{S}/{src}').read(); t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(c[m[1]]), t.replace('{{HEAD}}', open(S + '/head.html').read()))
     t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(c[m[1]]), t)
+    # Each file's address carries a hash of its content, so a browser never mixes a new page with an old stylesheet.
+    t = re.sub(r'((?:href|src)=")(/[\w./-]+\.(?:css|js|webp|svg|png))"', lambda m: f'{m[1]}{m[2]}?v={hashlib.sha256(open(S + "/public" + m[2], "rb").read()).hexdigest()[:10]}"', t)
     os.makedirs(os.path.dirname(f'{S}/public/{dst}'), exist_ok=True); open(f'{S}/public/{dst}', 'w').write(t)
 page('page.html', 'index.html', TITLE='The MCU in Lean', DESC='Every Marvel Cinematic Universe film, formalized in Lean. 39 films, 1,653 facts, 87 contradictions.')
 page('404.html', '404.html', TITLE='Page not found. The MCU in Lean', DESC='Page not found.')

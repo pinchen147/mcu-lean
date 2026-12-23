@@ -57,7 +57,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 // ---- Look someone up
 {
   const input = $('#lookup input'), hits = $('#hits'), who = $('#who'); let U, found = [], at = 0;
-  const load = () => U ??= fetch('/universe.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(() => { U = null; who.replaceChildren(el('p', { textContent: 'The facts did not load. Check your connection and try again.' })); throw 0; });
+  const load = () => U ??= fetch('/universe.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(() => { U = null; who.replaceChildren(el('p', { textContent: 'The facts did not load. Check your connection and try again.' })); throw 0; });
   const close = () => { hits.hidden = true; input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); };
   const mark = () => { [...hits.children].forEach((li, i) => { li.setAttribute('aria-selected', i === at); if (i === at) { li.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', li.id); } }); };
   const count = (u, p) => p[1].reduce((n, i) => n + u.things[i].length, 0);
